@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "start:debug",
+      "type": "shell",
+      "command": "cd example && pnpm start:debug",
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "."
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "Debugger listening"
+        }
+      }
+    },
+    {
+      "label": "kill-debug",
+      "type": "shell",
+      "command": "pkill -9 -f 'node.*nest.*start.*debug'; exit 0",
+      "presentation": {
+        "echo": false,
+        "reveal": "never",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": true,
+        "close": true
+      }
+    }
+  ]
+}

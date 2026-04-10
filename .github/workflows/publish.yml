@@ -1,0 +1,76 @@
+# Publish - develop push 시 버전 변경된 패키지를 GitHub Packages에 퍼블리시
+name: Publish Packages
+
+on:
+  push:
+    branches:
+      - develop
+    paths:
+      - "packages/*/package.json"
+
+jobs:
+  publish:
+    runs-on: self-hosted
+    permissions:
+      contents: write
+      packages: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.20.0
+          cache: "pnpm"
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@example-core"
+
+      - name: Check for version changes
+        id: version-check
+        run: |
+          CHANGED=$(git diff HEAD^ HEAD --name-only -- 'packages/*/package.json' || true)
+          if [ -z "$CHANGED" ]; then
+            echo "has_version_changes=false" >> $GITHUB_OUTPUT
+            echo "No package.json version changes detected"
+          else
+            echo "has_version_changes=true" >> $GITHUB_OUTPUT
+            echo "Version changes detected in:"
+            echo "$CHANGED"
+          fi
+
+      - name: Install dependencies
+        if: steps.version-check.outputs.has_version_changes == 'true'
+        run: pnpm install --frozen-lockfile
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build all packages
+        if: steps.version-check.outputs.has_version_changes == 'true'
+        run: pnpm build
+
+      - name: Publish to GitHub Packages
+        if: steps.version-check.outputs.has_version_changes == 'true'
+        run: pnpm changeset publish --no-git-tag --registry https://npm.pkg.github.com/
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Update README versions
+        if: steps.version-check.outputs.has_version_changes == 'true'
+        run: |
+          node scripts/update-readme-versions.js
+          if git diff --quiet README.md; then
+            echo "README.md is already up to date"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "chore: README.md 패키지 버전 배지 업데이트 [skip ci]"
+            git push
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

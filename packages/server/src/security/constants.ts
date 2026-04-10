@@ -1,0 +1,2 @@
+export const SECURITY_MODULE_OPTIONS = Symbol('SECURITY_MODULE_OPTIONS');
+export const API_KEY_OPTIONS = Symbol('API_KEY_OPTIONS');

@@ -1,0 +1,67 @@
+# compiled output
+/dist
+/node_modules
+**/node_modules
+**/dist
+
+# Prisma generated files
+example/src/generated
+**/src/generated/prisma-client
+
+# TypeScript build artifacts in source folders
+packages/**/*.js
+packages/**/*.js.map
+packages/**/*.d.ts
+packages/**/*.d.ts.map
+!packages/**/*.eslintrc.js
+!packages/**/jest.config.js
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# OS
+.DS_Store
+
+# Tests
+/coverage
+/.nyc_output
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# Build
+*.tsbuildinfo
+
+# Changeset
+# .changeset/*.md files should be committed for version management
+!.changeset/config.json
+
+# Claude
+.claude
+CLAUDE.md
+
+temp

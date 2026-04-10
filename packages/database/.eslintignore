@@ -1,0 +1,12 @@
+# Scripts
+scripts/
+
+# Build output
+dist/
+
+# Prisma generated
+node_modules/.prisma/
+src/generated/
+
+# Coverage
+coverage/

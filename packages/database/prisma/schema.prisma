@@ -1,0 +1,2829 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma-client"
+  binaryTargets = ["native", "darwin-arm64", "linux-arm64-openssl-1.1.x", "linux-arm64-openssl-3.0.x", "linux-musl-arm64-openssl-1.1.x", "linux-musl-arm64-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model J2tMember {
+  idx                    Int       @id @default(autoincrement())
+  memId                  String    @unique @map("mem_id") @db.VarChar(20)
+  accLoginId             String?   @map("acc_login_id") @db.VarChar(50)
+  chgIdYn                String?   @default("N") @map("chg_id_yn") @db.Char(1)
+  memNameEnc             String?   @map("mem_name_enc") @db.VarChar(512)
+  memNickname            String    @default("") @map("mem_nickname") @db.VarChar(20)
+  memSmsEnc              String?   @map("mem_sms_enc") @db.VarChar(128)
+  memSms1Enc             String?   @map("mem_sms1_enc") @db.VarChar(128)
+  memSms2Enc             String?   @map("mem_sms2_enc") @db.VarChar(128)
+  memSms3Enc             String?   @map("mem_sms3_enc") @db.VarChar(128)
+  memPwd                 String?   @map("mem_pwd") @db.VarChar(256)
+  memEmail               String?   @map("mem_email") @db.VarChar(256)
+  memSmsYN               String    @default("Y") @map("mem_smsYN") @db.Char(1)
+  memEmailYN             String    @default("N") @map("mem_emailYN") @db.Char(1)
+  memCertifyYN           String    @default("N") @map("mem_certifyYN") @db.Char(1)
+  memNewsYN              String    @default("N") @map("mem_newsYN") @db.Char(1)
+  memNewsDate            DateTime  @default(dbgenerated("CURRENT_TIMESTAMP")) @map("mem_newsDate")
+  memDropYN              String    @default("N") @map("mem_dropYN") @db.Char(1)
+  memDropDate            DateTime? @map("mem_dropDate")
+  memGrade               String    @default("J") @map("mem_grade") @db.Char(1)
+  memStaffYN             String    @default("N") @map("mem_staffYN") @db.Char(1)
+  memStaffDate           DateTime? @map("mem_staffDate")
+  memSessionkey          String    @default("0") @map("mem_sessionkey") @db.VarChar(50)
+  memLoginCnt            Int       @default(0) @map("mem_loginCnt")
+  memLoginFailCnt        Int?      @default(0) @map("mem_loginFailCnt")
+  memUserIP              String?   @map("mem_userIP") @db.VarChar(128)
+  memLastLogin           DateTime? @map("mem_lastLogin")
+  memLoginAppDate        DateTime? @map("mem_loginAppDate")
+  memLoginAppVersion     String?   @map("mem_loginAppVersion") @db.VarChar(10)
+  memDietAppUseYN        String    @default("N") @map("mem_dietAppUseYN") @db.Char(1)
+  memRegDate             DateTime  @map("mem_regDate")
+  memUdtDate             DateTime  @map("mem_udtDate")
+  mboCode                Int       @default(0) @map("mbo_code")
+  memGubun               String    @default("J") @map("mem_gubun") @db.Char(1)
+  memSite                String?   @default("") @map("mem_site") @db.VarChar(20)
+  memDropDesc            String?   @map("mem_dropDesc") @db.Text
+  memJoinPath            String?   @default("") @map("mem_join_path") @db.Char(4)
+  cstService             String?   @default("") @map("cst_service") @db.VarChar(30)
+  cstChannel             String?   @default("") @map("cst_channel") @db.VarChar(30)
+  memPwdNoticeDate       DateTime? @map("mem_pwd_noticeDate")
+  memDormantYN           String    @default("N") @map("mem_dormantYN") @db.Char(1)
+  memDormantDate         DateTime? @map("mem_dormantDate")
+  exceptProgram          String?   @map("except_program") @db.Char(1)
+  onlyMachineYN          String?   @default("N") @map("only_machineYN") @db.Char(1)
+  microFirstYN           String?   @default("N") @map("micro_firstYN") @db.Char(1)
+  memUnder14YN           String?   @default("N") @map("mem_under14YN") @db.Char(1)
+  memCertCi              String?   @map("mem_certCi") @db.VarChar(200)
+  memCertDi              String?   @map("mem_certDi") @db.VarChar(200)
+  memDormantMailYN       String?   @map("mem_dormantMailYN") @db.Char(1)
+  memDormantMailDate     DateTime? @map("mem_dormantMailDate")
+  memDropMailYN          String?   @map("mem_dropMailYN") @db.Char(1)
+  memDropMailDate        DateTime? @map("mem_dropMailDate")
+  memDropDeferYN         String?   @default("N") @map("mem_dropDeferYN") @db.Char(1)
+  memDropDeferDate       DateTime? @map("mem_dropDeferDate")
+  memLockYN              String?   @default("N") @map("mem_lockYN") @db.Char(1)
+  memLockDate            DateTime? @map("mem_lockDate")
+  memActivityDate        DateTime? @map("mem_activityDate")
+
+  memberExtend           J2tMemberExtend?
+
+  @@index([memId])
+  @@index([memNameEnc])
+  @@index([memNickname])
+  @@index([memDropYN])
+  @@index([memGrade])
+  @@index([memLoginAppDate])
+  @@index([memRegDate])
+  @@index([memDormantYN])
+  @@index([memGrade, memRegDate])
+  @@index([memNameEnc, memSmsEnc])
+  @@map("j2t_member")
+}
+
+model J2tInbodyInfo {
+  inbodySeq        Int       @id @default(autoincrement()) @map("inbody_seq")
+  brcId            String    @map("brc_id") @db.VarChar(10)
+  equipId          String?   @map("equip_id") @db.VarChar(50)
+  ctrId            Int?      @default(0) @map("ctr_id")
+  ctdSeq           Int?      @default(0) @map("ctd_seq")
+  type             String?   @db.VarChar(3)
+  typeNo           Int?      @map("type_no")
+  inRegdate        DateTime? @default(dbgenerated("CURRENT_TIMESTAMP")) @map("in_regdate") @db.DateTime(0)
+  bcaDatetimes     DateTime? @map("bca_datetimes") @db.DateTime(0)
+  memId            String?   @map("mem_id") @db.VarChar(20)
+  inbodyId         String?   @map("inbody_id") @db.VarChar(20)
+  bcaIcw           String?   @map("bca_icw") @db.VarChar(5)
+  bcaIcwMin        String?   @map("bca_icw_min") @db.VarChar(5)
+  bcaIcwMax        String?   @map("bca_icw_max") @db.VarChar(5)
+  bcaEcw           String?   @map("bca_ecw") @db.VarChar(5)
+  bcaEcwMin        String?   @map("bca_ecw_min") @db.VarChar(5)
+  bcaEcwMax        String?   @map("bca_ecw_max") @db.VarChar(5)
+  bcaProtein       String?   @map("bca_protein") @db.VarChar(5)
+  bcaProteinMin    String?   @map("bca_protein_min") @db.VarChar(5)
+  bcaProteinMax    String?   @map("bca_protein_max") @db.VarChar(5)
+  bcaMineral       String?   @map("bca_mineral") @db.VarChar(5)
+  bcaMineralMin    String?   @map("bca_mineral_min") @db.VarChar(5)
+  bcaMineralMax    String?   @map("bca_mineral_max") @db.VarChar(5)
+  bcaTbw           String?   @map("bca_tbw") @db.VarChar(5)
+  bcaTbwMin        String?   @map("bca_tbw_min") @db.VarChar(5)
+  bcaTbwMax        String?   @map("bca_tbw_max") @db.VarChar(5)
+  bcaSml           String?   @map("bca_sml") @db.VarChar(5)
+  bcaSmlMin        String?   @map("bca_sml_min") @db.VarChar(5)
+  bcaSmlMax        String?   @map("bca_sml_max") @db.VarChar(5)
+  bcaFfm           String?   @map("bca_ffm") @db.VarChar(5)
+  bcaFfmMin        String?   @map("bca_ffm_min") @db.VarChar(5)
+  bcaFfmMax        String?   @map("bca_ffm_max") @db.VarChar(5)
+  bcaWt            String?   @map("bca_wt") @db.VarChar(5)
+  bcaWtMin         String?   @map("bca_wt_min") @db.VarChar(5)
+  bcaWtMax         String?   @map("bca_wt_max") @db.VarChar(5)
+  bcaBfm           String?   @map("bca_bfm") @db.VarChar(5)
+  bcaBfmMin        String?   @map("bca_bfm_min") @db.VarChar(5)
+  bcaBfmMax        String?   @map("bca_bfm_max") @db.VarChar(5)
+  edFed            String?   @map("ed_fed") @db.VarChar(10)
+  edWed            String?   @map("ed_wed") @db.VarChar(10)
+  edFedra          String?   @map("ed_fedra") @db.VarChar(10)
+  edFedla          String?   @map("ed_fedla") @db.VarChar(10)
+  edFedt           String?   @map("ed_fedt") @db.VarChar(10)
+  edFedrl          String?   @map("ed_fedrl") @db.VarChar(10)
+  edFedll          String?   @map("ed_fedll") @db.VarChar(10)
+  edWedra          String?   @map("ed_wedra") @db.VarChar(10)
+  edWedla          String?   @map("ed_wedla") @db.VarChar(10)
+  edWedt           String?   @map("ed_wedt") @db.VarChar(10)
+  edWedrl          String?   @map("ed_wedrl") @db.VarChar(10)
+  edWedll          String?   @map("ed_wedll") @db.VarChar(10)
+  wcAge            Int?      @default(0) @map("wc_age")
+  wcHt             Int?      @default(0) @map("wc_ht")
+  wcSex            String?   @map("wc_sex") @db.VarChar(10)
+  wcEtype2         String?   @map("wc_etype2") @db.VarChar(50)
+  wcVfa            String?   @map("wc_vfa") @db.VarChar(5)
+  wcVfaLevel       String?   @map("wc_vfa_level") @db.VarChar(5)
+  wcBcm            String?   @map("wc_bcm") @db.VarChar(5)
+  wcBcmMin         String?   @map("wc_bcm_min") @db.VarChar(5)
+  wcBcmMax         String?   @map("wc_bcm_max") @db.VarChar(5)
+  wcBmc            String?   @map("wc_bmc") @db.VarChar(5)
+  wcBmcMin         String?   @map("wc_bmc_min") @db.VarChar(5)
+  wcBmcMax         String?   @map("wc_bmc_max") @db.VarChar(5)
+  wcBmr            Int?      @default(0) @map("wc_bmr")
+  wcBmrMin         Int?      @default(0) @map("wc_bmr_min")
+  wcBmrMax         Int?      @default(0) @map("wc_bmr_max")
+  wcTw             String?   @map("wc_tw") @db.VarChar(5)
+  wcWc             String?   @map("wc_wc") @db.VarChar(5)
+  wcFc             String?   @map("wc_fc") @db.VarChar(5)
+  wcMc             String?   @map("wc_mc") @db.VarChar(5)
+  wcFs             Int?      @default(0) @map("wc_fs")
+  wcObesity        Int?      @default(0) @map("wc_obesity")
+  wcOdMin          Int?      @default(0) @map("wc_od_min")
+  wcOdMax          Int?      @default(0) @map("wc_od_max")
+  mfaWtMin         String?   @map("mfa_wt_min") @db.VarChar(5)
+  mfaWtMax         String?   @map("mfa_wt_max") @db.VarChar(5)
+  mfaBmi           String?   @map("mfa_bmi") @db.VarChar(5)
+  mfaBmiMin        String?   @map("mfa_bmi_min") @db.VarChar(5)
+  mfaBmiMax        String?   @map("mfa_bmi_max") @db.VarChar(5)
+  mfaPbf           String?   @map("mfa_pbf") @db.VarChar(5)
+  mfaPbfMin        String?   @map("mfa_pbf_min") @db.VarChar(5)
+  mfaPbfMax        String?   @map("mfa_pbf_max") @db.VarChar(5)
+  mfaWhr           String?   @map("mfa_whr") @db.VarChar(5)
+  mfaWhrMin        String?   @map("mfa_whr_min") @db.VarChar(5)
+  mfaWhrMax        String?   @map("mfa_whr_max") @db.VarChar(5)
+  lbLra            String?   @map("lb_lra") @db.VarChar(5)
+  lbLraMin         String?   @map("lb_lra_min") @db.VarChar(5)
+  lbLraMax         String?   @map("lb_lra_max") @db.VarChar(5)
+  lbLla            String?   @map("lb_lla") @db.VarChar(5)
+  lbLlaMin         String?   @map("lb_lla_min") @db.VarChar(5)
+  lbLlaMax         String?   @map("lb_lla_max") @db.VarChar(5)
+  lbLt             String?   @map("lb_lt") @db.VarChar(5)
+  lbLtMin          String?   @map("lb_lt_min") @db.VarChar(5)
+  lbLtMax          String?   @map("lb_lt_max") @db.VarChar(5)
+  lbLrl            String?   @map("lb_lrl") @db.VarChar(5)
+  lbLrlMin         String?   @map("lb_lrl_min") @db.VarChar(5)
+  lbLrlMax         String?   @map("lb_lrl_max") @db.VarChar(5)
+  lbLll            String?   @map("lb_lll") @db.VarChar(5)
+  lbLllMin         String?   @map("lb_lll_min") @db.VarChar(5)
+  lbLllMax         String?   @map("lb_lll_max") @db.VarChar(5)
+  lbPilra          String?   @map("lb_pilra") @db.VarChar(5)
+  lbPilla          String?   @map("lb_pilla") @db.VarChar(5)
+  lbPilt           String?   @map("lb_pilt") @db.VarChar(5)
+  lbPilrl          String?   @map("lb_pilrl") @db.VarChar(5)
+  lbPilll          String?   @map("lb_pilll") @db.VarChar(5)
+  bfFra            String?   @map("BF_FRA") @db.VarChar(5)
+  bfPfra           String?   @map("BF_PFRA") @db.VarChar(5)
+  bfFla            String?   @map("BF_FLA") @db.VarChar(5)
+  bfPfla           String?   @map("BF_PFLA") @db.VarChar(5)
+  bfFt             String?   @map("BF_FT") @db.VarChar(5)
+  bfPft            String?   @map("BF_PFT") @db.VarChar(5)
+  bfFrl            String?   @map("BF_FRL") @db.VarChar(5)
+  bfPfrl           String?   @map("BF_PFRL") @db.VarChar(5)
+  bfFll            String?   @map("BF_FLL") @db.VarChar(5)
+  bfPfll           String?   @map("BF_PFLL") @db.VarChar(5)
+  bfTbwffm         String?   @map("BF_TBWFFM") @db.VarChar(5)
+  bfFfmi           String?   @map("BF_FFMI") @db.VarChar(5)
+  bfBfmi           String?   @map("BF_BFMI") @db.VarChar(5)
+  soTotScore       String?   @map("SO_TOT_SCORE") @db.VarChar(5)
+  soOdk            String?   @map("SO_ODK") @db.VarChar(20)
+  soSbp            String?   @map("SO_SBP") @db.VarChar(5)
+  soDbp            String?   @map("SO_DBP") @db.VarChar(5)
+  soHr             String?   @map("SO_HR") @db.VarChar(5)
+  inImgname1       String?   @map("in_imgname1") @db.VarChar(100)
+  inImgname2       String?   @map("in_imgname2") @db.VarChar(100)
+  inImgname3       String?   @map("in_imgname3") @db.VarChar(100)
+  mfaSmm           String?   @map("mfa_smm") @db.VarChar(5)
+  mfaSmmMin        String?   @map("mfa_smm_min") @db.VarChar(5)
+  mfaSmmMax        String?   @map("mfa_smm_max") @db.VarChar(5)
+  water            J2tInbodyWater?
+
+  @@index([memId], map: "mem_id")
+  @@index([bcaDatetimes], map: "bca_datetimes")
+  @@index([inRegdate], map: "in_regdate")
+  @@index([type, typeNo], map: "j2t_inbody_info_idx01")
+  @@index([typeNo], map: "j2t_inbody_info_idx02")
+  @@index([ctrId], map: "j2t_inbody_info_idx03")
+  @@map("j2t_inbody_info")
+}
+
+model J2tChart {
+  chtId                Int                     @id @default(autoincrement()) @map("cht_id")
+  memId                String?                 @default("0") @map("mem_id") @db.VarChar(20)
+  ctrId                Int?                    @default(0) @map("ctr_id")
+  ctdSeq               Int                     @default(0) @map("ctd_seq")
+  brcId                String?                 @default("0") @map("brc_id") @db.VarChar(10)
+  equipIdBefore        String?                 @map("equip_id_Before") @db.VarChar(50)
+  equipIdAfter         String?                 @map("equip_id_After") @db.VarChar(50)
+  prgId                String                  @default("0") @map("prg_id") @db.VarChar(10)
+  rsvId                Int                     @default(0) @map("rsv_id")
+  chtType              J2tChartChtType         @default(M) @map("cht_type")
+  chtOrder             Int                     @map("cht_order")
+  chtDate              DateTime                @map("cht_date") @db.Date
+  chtTime              DateTime                @map("cht_time") @db.Time(0)
+  stfId                String?                 @default("") @map("stf_id") @db.VarChar(20)
+  stfManagerYn         String                  @default("N") @map("stf_managerYN") @db.Char(1)
+  mntId                String?                 @map("mnt_id") @db.VarChar(4)
+  mvId                 Int?                    @map("mv_id")
+  chtWeightBefore      Float                   @default(0) @map("cht_weightBefore") @db.Float
+  chtWeightAfter       Float                   @default(0) @map("cht_weightAfter") @db.Float
+  chtWeightBeforeOld   Float                   @default(0) @map("cht_weightBeforeOld") @db.Float
+  chtWeightAfterOld    Float                   @default(0) @map("cht_weightAfterOld") @db.Float
+  mcnId1               String?                 @map("mcn_id1") @db.VarChar(30)
+  mcnId2               String                  @default("") @map("mcn_id2") @db.VarChar(10)
+  chtReview            Int                     @default(0) @map("cht_review")
+  chtStatus            String                  @map("cht_status") @db.Char(1)
+  chtFoodPoint         String?                 @map("cht_foodPoint") @db.VarChar(4)
+  chtSuccessRate       Float?                  @default(0) @map("cht_successRate") @db.Float
+  chtStfSurveyYn       J2tChartChtStfSurveyYn? @map("cht_stf_surveyYN")
+  chtMemo              String?                 @map("cht_memo") @db.VarChar(2000)
+  chtRegDate           DateTime?               @map("cht_regDate") @db.DateTime(0)
+  chtUdtDate           DateTime?               @map("cht_udtDate") @db.DateTime(0)
+  chtDeleteYn          J2tChartChtDeleteYn?    @default(N) @map("cht_deleteYN")
+  chtSol24hYn          String?                 @default("N") @map("cht_sol24h_YN") @db.Char(1)
+  chtSolRegDate        DateTime?               @map("cht_sol_regDate") @db.DateTime(0)
+  subStfId             String?                 @map("sub_stf_id") @db.VarChar(20)
+  prmSeq               Int?                    @default(0) @map("prm_seq")
+  writePosition        String?                 @map("write_position") @db.VarChar(1)
+  chtSlimbyYn          String?                 @default("N") @map("cht_slimby_yn") @db.Char(1)
+  chtBodyCondition     String?                 @map("cht_body_condition") @db.VarChar(10)
+  chtMoodCondition     String?                 @map("cht_mood_condition") @db.VarChar(10)
+  hndrnFactorEnvrn     String?                 @map("hndrn_factor_envrn") @db.VarChar(256)
+  hndrnFactorGntc      String?                 @map("hndrn_factor_gntc") @db.VarChar(256)
+  chtWeightAfterAutoYn String?                 @default("N") @map("cht_weightAfterAutoYN") @db.Char(1)
+
+  @@index([brcId], map: "brc_id")
+  @@index([chtDate], map: "cht_date")
+  @@index([chtDate, stfId, chtDeleteYn], map: "cht_date_2")
+  @@index([ctrId], map: "ctr_id")
+  @@index([memId, chtDate, chtTime, chtDeleteYn, chtWeightBefore], map: "idx_chart_member_time")
+  @@index([subStfId, chtDate, chtDeleteYn], map: "idx_chart_substf_date")
+  @@index([brcId, chtDate], map: "idx_j2t_chart_brc_date")
+  @@index([memId], map: "mem_id")
+  @@index([memId, ctrId, ctdSeq, prgId], map: "mem_id_2")
+  @@index([memId, chtDate, chtDeleteYn], map: "mem_id_3")
+  @@index([prgId], map: "prg_id")
+  @@index([rsvId], map: "rsv_id")
+  @@index([stfId], map: "stf_id")
+
+  @@map("j2t_chart")
+}
+
+enum J2tChartChtType {
+  M
+  X
+
+  @@map("j2t_chart_cht_type")
+}
+
+enum J2tChartChtStfSurveyYn {
+  Y
+  N
+
+  @@map("j2t_chart_cht_stf_surveyYN")
+}
+
+enum J2tChartChtDeleteYn {
+  Y
+  N
+
+  @@map("j2t_chart_cht_deleteYN")
+}
+
+
+model J2tContract {
+  ctrId             Int       @id @default(autoincrement()) @map("ctr_id")
+  ctgId             Int?      @map("ctg_id")
+  brcId             String?   @map("brc_id") @db.VarChar(10)
+  memId             String?   @map("mem_id") @db.VarChar(20)
+  advId             Int?      @map("adv_id")
+  advId2            Int?      @map("adv_id2")
+  ctrBuzzMemId      String?   @map("ctr_buzzMemId") @db.VarChar(20)
+  ctrMembuzzType    String?   @map("ctr_membuzzType") @db.VarChar(4)
+  ctrRegistType     String    @map("ctr_registType") @db.Char(1)
+  ctrPrice          Int?      @default(0) @map("ctr_price")
+  ctrCashPrice      Int?      @default(0) @map("ctr_cash_price")
+  ctrCouponPrice    Int?      @default(0) @map("ctr_coupon_price")
+  ctrType           j2t_contract_ctr_type @default(S) @map("ctr_type")
+  ctrSubCnt         Int       @default(1) @map("ctr_subCnt")
+  ctrServiceCnt     Int       @default(0) @map("ctr_serviceCnt")
+  ctrServiceAddCnt  Int       @default(0) @map("ctr_serviceAddCnt")
+  ctrContractWeight Float     @default(0) @map("ctr_contractWeight")
+  ctrStartWeight    Float     @default(0) @map("ctr_startWeight")
+  ctrCtrDate        DateTime  @map("ctr_ctrDate") @db.Date
+  ctrStartDate      DateTime? @map("ctr_startDate") @db.Date
+  ctrEndDate        DateTime? @map("ctr_endDate") @db.Date
+  ctrGrade          String    @default("S") @map("ctr_grade") @db.Char(1)
+  ctrStatus         j2t_contract_ctr_status @default(Y) @map("ctr_status")
+  ctrTermStatus     String    @default("TS01") @map("ctr_termStatus") @db.VarChar(4)
+  ctrTermDate       DateTime? @map("ctr_termDate") @db.DateTime(0)
+  ctrFormStatus     String    @default("FS01") @map("ctr_formStatus") @db.VarChar(4)
+  ctrFormDate       DateTime? @map("ctr_formDate") @db.DateTime(0)
+  stfId             String?   @map("stf_id") @db.VarChar(20)
+  ctrVoucherYN      j2t_contract_ctr_voucherYN? @default(N) @map("ctr_voucherYN")
+  ctrVoucherDate    DateTime? @map("ctr_voucherDate") @db.Date
+  ctrServiceId      Int?      @map("ctr_serviceId")
+  ctrServiceYN      j2t_contract_ctr_serviceYN @default(N) @map("ctr_serviceYN")
+  cusId             Int?      @map("cus_id")
+  ctrRegMemo        String?   @map("ctr_regMemo") @db.VarChar(256)
+  ctrAdminMemo      String?   @map("ctr_adminMemo") @db.VarChar(256)
+  ctrCheckMemo      String?   @map("ctr_checkMemo") @db.VarChar(100)
+  ctrRegDate        DateTime  @map("ctr_regDate") @db.DateTime(0)
+  ctrUdtDate        DateTime? @map("ctr_udtDate") @db.DateTime(0)
+  ctrSlimbyYN       j2t_contract_ctr_slimbyYN? @default(Y) @map("ctr_slimbyYN")
+  orgCtrPrice       Int?      @default(0) @map("org_ctr_price")
+  ctrIntroduce      String?   @map("ctr_introduce") @db.VarChar(20)
+  ctrMemRelation    String?   @map("ctr_memRelation") @db.VarChar(10)
+  ctrAsnInfo        String?   @map("ctr_asn_info") @db.VarChar(30)
+  ctrRegStfId       String?   @map("ctr_regStfId") @db.VarChar(20)
+  ctrUdtStfId       String?   @map("ctr_udtStfId") @db.VarChar(20)
+
+  // Relations
+  staff J2tStaff? @relation(fields: [stfId], references: [stfId])
+
+  details  J2tContractDetail[]
+    payments J2tContractPayment[]
+    branch   J2tBranch?           @relation(fields: [brcId], references: [brcId])
+
+  @@index([brcId], map: "brc_id")
+  @@index([ctgId], map: "ctg_id")
+  @@index([ctrCtrDate], map: "ctr_ctrDate")
+  @@index([ctrVoucherDate], map: "ctr_voucherDate")
+  @@index([brcId, ctrCtrDate], map: "idx_ctr_brc_ctrdate")
+  @@index([brcId, ctrStatus, ctrCtrDate], map: "idx_ctr_brc_status_date")
+  @@index([ctrCtrDate, ctrStatus, ctrPrice, brcId, ctrId], map: "idx_ctr_date_first")
+  @@index([ctrStatus], map: "idx_ctr_status")
+  @@index([ctrStatus, ctrTermStatus], map: "idx_ctr_status_termstatus")
+  @@index([ctrTermStatus], map: "idx_ctr_termStatus")
+  @@index([memId], map: "mem_id")
+  @@index([stfId], map: "stf_id")
+  @@map("j2t_contract")
+}
+
+enum j2t_contract_ctr_type {
+  S
+  P
+  R
+  C
+  D
+  L
+  A
+  B
+  F
+  M
+  T
+  H
+  I
+  N
+  V
+  W
+}
+
+enum j2t_contract_ctr_status {
+  Y
+  N
+  U
+  C
+  R
+  B
+}
+
+enum j2t_contract_ctr_voucherYN {
+  Y
+  N
+}
+
+enum j2t_contract_ctr_serviceYN {
+  Y
+  N
+}
+
+enum j2t_contract_ctr_slimbyYN {
+  Y
+  N
+}
+
+model J2tContractDetail {
+  ctdId             Int       @id @default(autoincrement()) @map("ctd_id")
+  ctrId             Int       @unique @map("ctr_id")
+  ctdSeq            Int       @default(1) @map("ctd_seq")
+  ctgId             Int?      @default(0) @map("ctg_id")
+  brcId             String    @map("brc_id") @db.VarChar(10)
+  memId             String    @map("mem_id") @db.VarChar(20)
+  prgId             String    @map("prg_id") @db.VarChar(10)
+  prgType           String    @map("prg_type") @db.Char(1)
+  prgTermYN         String    @default("N") @map("prg_termYN") @db.VarChar(1)
+  ctdPrgYN          String    @default("Y") @map("ctd_prgYN") @db.VarChar(1)
+  prgDuration       Int       @default(0) @map("prg_duration")
+  ctdManageCnt      Int       @default(0) @map("ctd_manageCnt")
+  ctdServiceCnt     Int       @default(0) @map("ctd_serviceCnt")
+  ctdServiceAddCnt  Int       @default(0) @map("ctd_serviceAddCnt")
+  ctdServiceAddType String?   @map("ctd_serviceAddType") @db.VarChar(2)
+  ctdPrice          Int       @default(0) @map("ctd_price")
+  ctdContractWeight Float     @default(0) @map("ctd_contractWeight")
+  ctdStatus         String    @default("CT06") @map("ctd_status") @db.VarChar(4)
+  ctdBeforeWeight   Float     @default(0) @map("ctd_beforeWeight")
+  ctdAfterWeight    Float     @default(0) @map("ctd_afterWeight")
+  subStfId          String?   @map("sub_stf_id") @db.VarChar(20)
+  stfId             String    @map("stf_id") @db.VarChar(20)
+  ctdStfId          String?   @map("ctd_stf_id") @db.VarChar(20)
+  ctdStfId2         String?   @map("ctd_stf_id2") @db.VarChar(20)
+  ctdCtrDate        DateTime  @map("ctd_ctrDate") @db.Date
+  ctdStartDate      DateTime  @map("ctd_startDate") @db.Date
+  ctdEndDate        DateTime  @map("ctd_endDate") @db.Date
+  ctdFirstDate      DateTime? @map("ctd_firstDate")
+  ctdLastDate       DateTime? @map("ctd_lastDate")
+  ctdUseYN          String    @default("Y") @map("ctd_useYN") @db.Char(1)
+  ctdRegDate        DateTime  @map("ctd_regDate")
+  ctdUdtDate        DateTime? @map("ctd_udtDate")
+
+  // Relations
+  contract J2tContract @relation(fields: [ctrId], references: [ctrId])
+  reservations               J2tReservation[]
+  program                    J2tProgram @relation(fields: [prgId], references: [prgId])
+  subStaff                   J2tStaff?  @relation("SubStaffForContractDetail", fields: [subStfId], references: [stfId])
+
+  @@index([ctrId])
+  @@index([ctgId])
+  @@index([brcId])
+  @@index([memId])
+  @@index([prgId])
+  @@index([stfId])
+  @@index([ctdStfId])
+  @@index([ctdStfId2])
+  @@index([ctdStatus])
+  @@index([ctdCtrDate])
+  @@index([ctdStartDate])
+  @@index([ctdEndDate])
+  @@index([ctdFirstDate])
+  @@index([ctdLastDate])
+  @@index([ctdUseYN])
+  @@map("j2t_contract_detail")
+}
+
+model J2tProgram {
+  prgId                    String    @id @map("prg_id") @db.VarChar(10)
+  prgSapCode              String?   @map("prg_sap_code") @db.VarChar(20)
+  prgName                 String    @map("prg_name") @db.VarChar(60)
+  prgType                 String    @default("I") @map("prg_type") @db.Char(1)
+  prgNeeds                String?   @default("") @map("prg_needs") @db.VarChar(4)
+  prgGrade                String    @default("U") @map("prg_grade") @db.Char(1)
+  pggId                   String    @map("pgg_id") @db.VarChar(10)
+  prgPrice                Int       @default(0) @map("prg_price")
+  prgDiscountPrice        Int       @default(0) @map("prg_discount_price")
+  prgCash                 Int?      @map("prg_cash")
+  prgStartDate            DateTime  @map("prg_startDate") @db.Date
+  prgEndDate              DateTime  @map("prg_endDate") @db.Date
+  prgManageQty            Int       @map("prg_manage_qty")
+  prgServiceQty           Int       @map("prg_service_qty")
+  prgManageType           String    @default("A") @map("prg_manageType") @db.VarChar(1)
+  prgManageStime          DateTime  @map("prg_manage_stime") @db.Time
+  prgManageEtime          DateTime  @map("prg_manage_etime") @db.Time
+  prgManageWeekQty        Int       @map("prg_manage_week_qty")
+  prgReserveWeekQty       Int       @map("prg_reserve_week_qty")
+  prgReserveExWeekQty     Int       @map("prg_reserve_ex_week_qty")
+  prgStdWeekQty           Int       @default(0) @map("prg_std_week_qty")
+  prgManagePoint          String    @default("MP01") @map("prg_manage_point") @db.VarChar(10)
+  prgDuration             Int       @default(1) @map("prg_duration")
+  prgDuration2            Int       @default(1) @map("prg_duration2")
+  prgTimeRequired         String    @map("prg_time_required") @db.VarChar(20)
+  prgReduce               Int       @default(10) @map("prg_reduce")
+  prgReduceType           String    @default("A") @map("prg_reduceType") @db.VarChar(1)
+  prgServiceYN            YesNo     @map("prg_serviceYN")
+  prgBasicYN              YesNo     @default(N) @map("prg_basicYN")
+  prgTermYN               YesNo     @default(N) @map("prg_termYN")
+  prgFoodYN               YesNo     @default(N) @map("prg_foodYN")
+  prgApplianceYN          YesNo     @default(N) @map("prg_applianceYN")
+  prgLimitAge             Int       @map("prg_limitAge")
+  prgServiceId            String    @map("prg_serviceId") @db.VarChar(10)
+  prgSeq                  Int       @default(1) @map("prg_seq")
+  prgSsn                  String    @map("prg_ssn") @db.VarChar(30)
+  prgDesc                 String    @map("prg_desc") @db.VarChar(1000)
+  prgRegDate              DateTime  @map("prg_regDate")
+  serviceIdx              Int       @map("service_idx")
+  prgGrade2               String?   @map("prg_grade2") @db.VarChar(4)
+  pggGubun                String?   @map("pgg_gubun") @db.VarChar(5)
+  prgAdvanceYN            YesNo     @default(N) @map("prg_advanceYN")
+  prgCashYN               YesNo?    @map("prg_cashYN")
+  prgCashType             String?   @map("prg_cash_type") @db.VarChar(4)
+  prgCashPrice            Int?      @map("prg_cash_price")
+  prgSellPrice            Int?      @map("prg_sell_price")
+  prgSlimbyPrice          Int?      @default(0) @map("prg_slimby_price")
+  prgSlimbyYN             YesNo     @default(Y) @map("prg_slimbyYN")
+  studentPrgYN            YesNo     @default(N) @map("student_prgYN")
+  prgDnaYN                YesNo     @default(N) @map("prg_dnaYN")
+  prgDeadlineYN           YesNo     @default(N) @map("prg_deadlineYN")
+  prgAfterYN              YesNo     @default(N) @map("prg_afterYN")
+
+  // Relations
+  contractDetails         J2tContractDetail[]
+
+  @@index([prgType])
+
+  @@map("j2t_program")
+}
+
+model J2tReservation {
+  rsvId                   Int       @id @default(autoincrement()) @map("rsv_id")
+  ctrId                   Int       @map("ctr_id")
+  ctdSeq                  Int       @default(0) @map("ctd_seq")
+  brcId                   String    @map("brc_id") @db.VarChar(10)
+  memId                   String    @map("mem_id") @db.VarChar(20)
+  prgId                   String?   @map("prg_id") @db.VarChar(10)
+  rsvMode                 String    @default("M") @map("rsv_mode") @db.Char(1)
+  rsvDate                 DateTime  @map("rsv_date") @db.Date
+  rsvTime                 DateTime  @map("rsv_time") @db.Time
+  rsvType                 String    @default("") @map("rsv_type") @db.VarChar(4)
+  rsvStatusLog            String    @default("RS01") @map("rsv_statusLog") @db.VarChar(4)
+  rsvStatus               String?   @map("rsv_status") @db.VarChar(4)
+  rsvStressCheckYN        String    @default("N") @map("rsv_stress_checkYN") @db.Char(1)
+  rsvInbodyCheckYN        String    @default("N") @map("rsv_inbody_checkYN") @db.Char(1)
+  rsvWeightCheckYN        String    @default("N") @map("rsv_weight_checkYN") @db.Char(1)
+  rsvShowflag             String    @default("Y") @map("rsv_showflag") @db.Char(1)
+  rsvCoupon               String?   @map("rsv_coupon") @db.VarChar(20)
+  rsvWritePosition        String    @map("rsv_writePosition") @db.VarChar(4)
+  stfId                   String?   @map("stf_id") @db.VarChar(20)
+  rsvCheckinDate          DateTime? @map("rsv_checkinDate")
+  rsvRegDate              DateTime  @map("rsv_regDate")
+  rsvUdtDate              DateTime? @map("rsv_udtDate")
+  autoCancelYN            String    @default("N") @map("auto_cancelYN") @db.Char(1)
+  barcodeType             String?   @map("barcode_type") @db.VarChar(10)
+
+  // Relations
+  contractDetail          J2tContractDetail @relation(fields: [ctrId], references: [ctrId])
+  barcodeHistories        J3tBarcodeHistory[]
+
+  @@map("j2t_reservation")
+}
+
+model J3tBarcodeHistory {
+  bchSeq        BigInt           @id @default(autoincrement()) @map("bch_seq")
+  brcId         String?          @map("brc_id") @db.VarChar(10)
+  stfId         String?          @map("stf_id") @db.VarChar(20)
+  barcode       String           @db.VarChar(50)
+  barcodeDate   DateTime?        @map("barcode_date") @db.Date
+  memId         String?          @map("mem_id") @db.VarChar(20)
+  checkDatetime DateTime?        @map("check_datetime") @db.DateTime(0)
+  bchType       String?          @default("N") @map("bch_type") @db.Char(1)
+  rsvId         Int?             @map("rsv_id")
+  cusId         Int?             @map("cus_id")
+  slbyRsvId     Int?             @map("slby_rsv_id")
+  bchBrcId      String?          @map("bch_brc_id") @db.VarChar(10)
+  bchCode       String?          @map("bch_code") @db.VarChar(10)
+  bchMsg        String?          @map("bch_msg") @db.Text
+  successYn     String           @default("Y") @map("success_yn") @db.Char(1)
+  delYn         String           @default("N") @map("del_yn") @db.Char(1)
+  bchRegDate    DateTime         @default(dbgenerated("CURRENT_TIMESTAMP")) @map("bch_regDate") @db.DateTime(0)
+  bchIp         String?          @map("bch_ip") @db.VarChar(52)
+
+  reservation   J2tReservation?  @relation(fields: [rsvId], references: [rsvId])
+
+  @@index([brcId], map: "barcode_history_IDX01")
+  @@index([memId], map: "barcode_history_IDX02")
+  @@index([rsvId], map: "j3t_barcode_history_rsv_id_IDX")
+  @@index([cusId], map: "j3t_barcode_history_cus_id_IDX")
+  @@index([bchBrcId, delYn, brcId], map: "idx_j3t_barcode_history_brcbrc")
+  @@index([brcId, delYn], map: "idx_j3t_barcode_history_brcid_delyn")
+  @@map("j3t_barcode_history")
+}
+
+model J2tStaff {
+  stfSeq             BigInt    @id @default(autoincrement()) @map("stf_seq") @db.BigInt
+  stfId              String    @map("stf_id") @db.VarChar(20)
+  stfEmployeeId      String    @map("stf_employeeID") @db.VarChar(20)
+  brcId              String?   @map("brc_id") @db.VarChar(10)
+  stfCompany         String    @default("J") @map("stf_company") @db.Char(1)
+  stfBuseo           String?   @map("stf_buseo") @db.Char(7)
+  sngId              Int?      @map("sng_id")
+  sjtId              String?   @map("sjt_id") @db.VarChar(4)
+  stlId              String    @map("stl_id") @db.VarChar(4)
+  stpId              String?   @map("stp_id") @db.VarChar(4)
+  slgId              String?   @map("slg_id") @db.VarChar(20)
+  stfPayDay          String    @map("stf_payDay") @db.VarChar(2)
+  stfNameEnc         String?   @map("stf_name_enc") @db.VarChar(128)
+  stfNameIdx         String?   @map("stf_name_idx") @db.Char(2)
+  stfPwd             String    @map("stf_pwd") @db.VarChar(256)
+  stfJuminEnc        String?   @map("stf_jumin_enc") @db.VarChar(128)
+  stfBirthdayEnc     String?   @map("stf_birthday_enc") @db.VarChar(128)
+  stfSexEnc          String?   @map("stf_sex_enc") @db.VarChar(128)
+  stfSmsEnc          String?   @map("stf_sms_enc") @db.VarChar(128)
+  stfSms1Enc         String?   @map("stf_sms1_enc") @db.VarChar(128)
+  stfSms2Enc         String?   @map("stf_sms2_enc") @db.VarChar(128)
+  stfSms3Enc         String?   @map("stf_sms3_enc") @db.VarChar(128)
+  stfEmailEnc        String?   @map("stf_email_enc") @db.VarChar(128)
+  stfMessenger       String?   @map("stf_messenger") @db.VarChar(20)
+  stfV3ProfileColor  String?   @map("stf_v3_profile_color") @db.VarChar(7)
+  stfSmsYn           YesNo     @default(Y) @map("stf_smsYN")
+  stfEmailYn         YesNo     @default(N) @map("stf_emailYN")
+  stfDropYn          YesNo     @default(N) @map("stf_dropYN")
+  stfDropDate        DateTime? @map("stf_dropDate") @db.DateTime(0)
+  stfManagerYn       YesNo     @default(N) @map("stf_managerYN")
+  stfCertifyYn       YesNo     @default(Y) @map("stf_certifyYN")
+  stfPublicYn        YesNo     @default(N) @map("stf_publicYN")
+  stfSurveyYn        YesNo     @default(Y) @map("stf_surveyYN")
+  stfSessionkey      String    @map("stf_sessionkey") @db.VarChar(50)
+  stfRegDate         DateTime  @map("stf_regDate") @db.DateTime(0)
+  stfUdtDate         DateTime  @map("stf_udtDate") @db.DateTime(0)
+  stfLastLogin       DateTime? @map("stf_lastLogin") @db.DateTime(0)
+  stfUserIp          String    @map("stf_userIP") @db.VarChar(128)
+  stfUserAgent       String    @map("stf_userAgent") @db.VarChar(500)
+  stfPensionYn       YesNo    @default(Y) @map("stf_pensionYN")
+  stfWpoint2         Int       @default(0) @map("stf_wpoint2")
+  stfSignYn          YesNo?   @map("stf_signYN")
+  stfWpointYn        YesNo     @default(N) @map("stf_wpointYN")
+  stfBenefit         Int       @map("stf_benefit")
+  stfMenuAuthId      Int?      @map("stf_menu_auth_id")
+  stfWelfareYn       YesNo?   @map("stf_welfareYN")
+  stfWelfareSDate    DateTime? @map("stf_welfare_sdate") @db.Date
+  stfWelfareEDate    DateTime? @map("stf_welfare_edate") @db.Date
+  stfAiMasterYn      String?   @map("stf_aiMasterYN") @db.Char(1)
+  stfPfcType         String?   @map("stf_pfc_type") @db.VarChar(4)
+  pfmcStfPfcType     String?   @map("pfmc_stf_pfc_type") @db.VarChar(4)
+  stfExectutievesYn  YesNo     @default(N) @map("stf_exectutievesYN")
+  stfSapUploadYn     YesNo?    @map("stf_sapUploadYN")
+  stfSapUpEmployeeId String?   @map("stf_sapUpEmployeeID") @db.VarChar(20)
+  stfSapStfGroup     String?   @map("stf_sapStfGroup") @db.VarChar(20)
+  organizationId     BigInt?   @map("organization_id")
+  gradeId            BigInt?   @map("grade_id")
+  positionId         BigInt?   @map("position_id")
+  organization       ExampleNaverworksOrganization? @relation(fields: [organizationId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  grade              ExampleNaverworksGrade?        @relation(fields: [gradeId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  position           ExampleNaverworksPosition?     @relation(fields: [positionId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  branch             J2tBranch?                    @relation(fields: [brcId], references: [brcId])
+  blockedMenus       CrmMenuUserBlock[]           @relation("BlockedStaff")
+  createdBlocks      CrmMenuUserBlock[]           @relation("BlockCreator")
+
+  // Relations
+  contracts                  J2tContract[]
+  contractDetailsAsSubStaff  J2tContractDetail[] @relation("SubStaffForContractDetail")
+
+  @@map("j2t_staff")
+  @@unique([stfId], map: "idx_j2t_staff_stf_id")
+  @@index([stfEmployeeId], map: "stf_employeeID")
+  @@index([stlId], map: "stl_id")
+  @@index([brcId], map: "brc_id")
+  @@index([stfBuseo], map: "stf_buseo")
+  @@index([stfEmailEnc], map: "idx_j2t_staff_stf_email_enc")
+  @@index([stfId], map: "idx_j2t_staff_id")
+  @@index([organizationId], map: "idx_j2t_staff_organization_id")
+  @@index([gradeId], map: "idx_j2t_staff_grade_id")
+  @@index([positionId], map: "idx_j2t_staff_position_id")
+}
+
+model J2tDailyworks {
+  dwId                 Int       @id @default(autoincrement()) @map("dw_id")
+  dwEmployeeId         String    @map("dw_employeeID") @db.VarChar(20)
+  dwName               String    @map("dw_name") @db.VarChar(20)
+  dwNameEnc            String?   @map("dw_name_enc") @db.VarChar(128)
+  dwJumin              String    @map("dw_jumin") @db.Char(14)
+  dwJuminEnc           String?   @map("dw_jumin_enc") @db.VarChar(128)
+  dwHp                 String    @map("dw_hp") @db.Char(14)
+  dwHpEnc              String?   @map("dw_hp_enc") @db.VarChar(128)
+  dwHp1Enc             String?   @map("dw_hp1_enc") @db.VarChar(128)
+  dwHp2Enc             String?   @map("dw_hp2_enc") @db.VarChar(128)
+  dwHp3Enc             String?   @map("dw_hp3_enc") @db.VarChar(128)
+  dwPostNo             String?   @map("dw_postNo") @db.VarChar(5)
+  dwAddress            String?   @map("dw_address") @db.VarChar(100)
+  dwCompany            String?   @map("dw_company") @db.Char(1)
+  dwRealCompany        String?   @map("dw_real_company") @db.Char(1)
+  dwWorkplace          String?   @map("dw_workplace") @db.Char(1)
+  dwBrcId              String?   @map("dw_brc_id") @db.VarChar(10)
+  dwBuseo              String?   @map("dw_buseo") @db.VarChar(10)
+  dwTimeType           String?   @default("A") @map("dw_time_type") @db.Char(1)
+  dwSdate              DateTime? @map("dw_sdate") @db.Date
+  dwEdate              DateTime? @map("dw_edate") @db.Date
+  dwStime              DateTime? @map("dw_stime") @db.Time
+  dwEtime              DateTime? @map("dw_etime") @db.Time
+  dwRestTime           String?   @map("dw_restTime") @db.VarChar(4)
+  dwPayType            String    @default("T") @map("dw_pay_type") @db.Char(1)
+  dwAmount             Int?      @map("dw_amount")
+  dwMoneyDeadline      YesNo?    @default(N) @map("dw_money_deadline")
+  dwMoneyCheck         YesNo?    @default(N) @map("dw_moneyCheck")
+  dwBank               String?   @map("dw_bank") @db.VarChar(10)
+  dwAccount            String?   @map("dw_account") @db.VarChar(30)
+  dwWork               String?   @map("dw_work") @db.VarChar(100)
+  dwPosition           String?   @map("dw_position") @db.VarChar(4)
+  dwStatus             String?   @map("dw_status") @db.Char(1)
+  dwComment            String?   @map("dw_comment") @db.Text
+  dwUseYn              YesNo?    @default(Y) @map("dw_useYN")
+  dwPrintYn            YesNo?    @default(N) @map("dw_printYN")
+  dwPrivacyYn          YesNo?    @default(N) @map("dw_privacy_YN")
+  dwPrivacyYnDetail    String?   @map("dw_privacy_YN_detail") @db.VarChar(128)
+  dwRegdt              DateTime? @default(now()) @map("dw_regdt")
+  dwGubun              String    @default("S") @map("dw_gubun") @db.VarChar(1)
+  dwRestMemo           String?   @map("dw_restMemo") @db.VarChar(30)
+  stfId                String    @map("stf_id") @db.VarChar(20)
+  dwModdt              DateTime? @map("dw_moddt")
+  dwDeleteYn           YesNo     @default(N) @map("dw_deleteYN")
+  dwDeleteDate         DateTime? @map("dw_deleteDate")
+  dwContinue           Int       @default(0) @map("dw_continue") @db.TinyInt
+  dwAccountName        String?   @map("dw_account_name") @db.VarChar(50)
+  dwDay2               String?   @map("dw_day2") @db.TinyText
+  dwTime2              String?   @map("dw_time2") @db.TinyText
+  dwEndDate            DateTime? @map("dw_endDate") @db.Date
+  dwRetireReason       String?   @map("dw_retire_reason") @db.Text
+  dwRetireReasonEx     String?   @map("dw_retire_reason_ex") @db.Text
+  dwNewTime            YesNo?    @default(N) @map("dw_new_time")
+  dwStartMonday        DateTime? @map("dw_start_monday") @db.Time
+  dwEndMonday          DateTime? @map("dw_end_monday") @db.Time
+  dwStartMondayRest    DateTime? @map("dw_start_monday_rest") @db.Time
+  dwEndMondayRest      DateTime? @map("dw_end_monday_rest") @db.Time
+  dwStartTuesday       DateTime? @map("dw_start_tuesday") @db.Time
+  dwEndTuesday         DateTime? @map("dw_end_tuesday") @db.Time
+  dwStartTuesdayRest   DateTime? @map("dw_start_tuesday_rest") @db.Time
+  dwEndTuesdayRest     DateTime? @map("dw_end_tuesday_rest") @db.Time
+  dwStartWednesday     DateTime? @map("dw_start_wednesday") @db.Time
+  dwEndWednesday       DateTime? @map("dw_end_wednesday") @db.Time
+  dwStartWednesdayRest DateTime? @map("dw_start_wednesday_rest") @db.Time
+  dwEndWednesdayRest   DateTime? @map("dw_end_wednesday_rest") @db.Time
+  dwStartThursday      DateTime? @map("dw_start_thursday") @db.Time
+  dwEndThursday        DateTime? @map("dw_end_thursday") @db.Time
+  dwStartThursdayRest  DateTime? @map("dw_start_thursday_rest") @db.Time
+  dwEndThursdayRest    DateTime? @map("dw_end_thursday_rest") @db.Time
+  dwStartFriday        DateTime? @map("dw_start_friday") @db.Time
+  dwEndFriday          DateTime? @map("dw_end_friday") @db.Time
+  dwStartFridayRest    DateTime? @map("dw_start_friday_rest") @db.Time
+  dwEndFridayRest      DateTime? @map("dw_end_friday_rest") @db.Time
+  dwStartSaturday      DateTime? @map("dw_start_saturday") @db.Time
+  dwEndSaturday        DateTime? @map("dw_end_saturday") @db.Time
+  dwStartSaturdayRest  DateTime? @map("dw_start_saturday_rest") @db.Time
+  dwEndSaturdayRest    DateTime? @map("dw_end_saturday_rest") @db.Time
+  dwStartSunday        DateTime? @map("dw_start_sunday") @db.Time
+  dwEndSunday          DateTime? @map("dw_end_sunday") @db.Time
+  dwStartSundayRest    DateTime? @map("dw_start_sunday_rest") @db.Time
+  dwEndSundayRest      DateTime? @map("dw_end_sunday_rest") @db.Time
+
+  // Relations
+  branch J2tBranch? @relation(fields: [dwBrcId], references: [brcId])
+
+  @@map("j2t_dailyworks")
+  @@index([dwEmployeeId], map: "x01_j2t_dailyworks")
+}
+
+model J2tPublicHoliday {
+  pbhId      Int               @id @default(autoincrement()) @map("pbh_id")
+  pbhDate    DateTime          @map("pbh_date") @db.Date
+  pbhName    String            @map("pbh_name") @db.VarChar(50)
+  pbhDelYn   YesNo             @default(N) @map("pbh_delYN")
+  pbhPubYn   YesNo             @default(Y) @map("pbh_pubYN")
+  pbhTimeYn  PublicHolidayTime @default(A) @map("pbh_timeYN")
+  stfId      String            @map("stf_id") @db.VarChar(20)
+  pbhRegDate DateTime          @map("pbh_regDate")
+  pbhUdtDate DateTime          @map("pbh_udtDate")
+
+  @@index([pbhDelYn, pbhDate], map: "pbh_delYN_pbh_date")
+  @@map("j2t_public_holiday")
+}
+
+model J2tStressInfo {
+  strId              Int       @id @default(autoincrement()) @map("str_id")
+  brcId              String?   @map("brc_id") @db.VarChar(10)
+  memId              String?   @map("mem_id") @db.VarChar(20)
+  ctrId              Int?      @default(0) @map("ctr_id")
+  ctdSeq             Int?      @default(0) @map("ctd_seq")
+  type               String?   @map("type") @db.VarChar(3)
+  typeNo             Int?      @map("type_no")
+  equipId            String?   @map("equip_id") @db.VarChar(25)
+  strCheckDate       DateTime?   @map("str_checkDate") @db.DateTime(0)
+  strVascularage     Float?    @default(0) @map("str_vascularage") @db.Float
+  strAgeingspeed     Float?    @default(0) @map("str_ageingspeed") @db.Float
+  strVascularpoint   Float?    @default(0) @map("str_vascularpoint") @db.Float
+  strAnsbalance      Float?    @default(0) @map("str_ansbalance") @db.Float
+  strVasculartype    String?   @default("0") @map("str_vasculartype") @db.VarChar(10)
+  strRate            Float?    @default(0) @map("str_rate") @db.Float
+  strSns             Float?    @default(0) @map("str_sns") @db.Float
+  strPns             Float?    @default(0) @map("str_pns") @db.Float
+  strRpower          Float?    @default(0) @map("str_rpower") @db.Float
+  strPsi             Float?    @default(0) @map("str_psi") @db.Float
+  strMsi             Float?    @default(0) @map("str_msi") @db.Float
+  strStress          Float?    @default(0) @map("str_stress") @db.Float
+  strFatigue         Float?    @default(0) @map("str_fatigue") @db.Float
+  strHealthpoint     Float?    @default(0) @map("str_healthpoint") @db.Float
+  strBreath          Float?    @default(0) @map("str_breath") @db.Float
+  strLf              Float?    @default(0) @map("str_LF") @db.Float
+  strHf              Float?    @default(0) @map("str_HF") @db.Float
+  strSdnn            Float?    @default(0) @map("str_SDNN") @db.Float
+  strRmssd           Float?    @default(0) @map("str_RMSSD") @db.Float
+  strMeanHr          Float?    @default(0) @map("str_MeanHR") @db.Float
+  strHeight          Float?    @default(0) @map("str_height") @db.Float
+  strPercent         Float?    @default(0) @map("str_percent") @db.Float
+  strSpo2            Float?    @default(0) @map("str_SPO2") @db.Float
+  strBei             Float?    @map("str_BEI") @db.Float
+  strVdi             Float?    @map("str_VDI") @db.Float
+  strVei             Float?    @map("str_VEI") @db.Float
+  strVsi             Float?    @map("str_VSI") @db.Float
+  strRestress        Float?    @default(0) @map("str_restress") @db.Float
+  strReDate          DateTime?   @default(dbgenerated("'0000-00-00 00:00:00'")) @map("str_reDate") @db.DateTime(0)
+  strPictureName     String?   @default("") @map("str_pictureName") @db.VarChar(100)
+  strRegDate         DateTime?   @map("str_regDate") @db.DateTime(0)
+
+  @@index([memId], map: "mem_id")
+  @@index([ctrId], map: "j2t_stress_info_idx01")
+  @@index([type, typeNo], map: "j2t_stress_info_idx02")
+  @@index([typeNo], map: "j2t_stress_info_idx03")
+  @@map("j2t_stress_info")
+}
+
+model J3tAiConsulting {
+  acstIdx         Int      @id @default(autoincrement()) @map("acst_idx")
+  acstCommon      String   @db.VarChar(255) @map("acst_common")
+  acstTitle       String?  @db.VarChar(255) @map("acst_title")
+  acstAcmIdx      Int      @map("acst_acm_idx")
+  acstAcIdx       Int      @map("acst_ac_idx")
+  acstSort        Int      @map("acst_sort")
+  acstSex         String   @db.VarChar(10) @map("acst_sex")
+  acstBody        String   @db.Text @map("acst_body")
+  acstSkin        String   @db.VarChar(255) @map("acst_skin")
+  acstLabel       String?  @db.VarChar(255) @map("acst_label")
+  acstUse         String   @db.VarChar(10) @map("acst_use")
+  acstMemo        String?  @db.Text @map("acst_memo")
+  acstLastAsIdx   Int      @map("acst_last_as_idx")
+  acstEdtDate     DateTime @db.DateTime @map("acst_edt_date")
+  acstRegDate     DateTime @db.DateTime @map("acst_reg_date")
+
+  // 관계 추가
+  category        J3tAiCate @relation(fields: [acstAcIdx], references: [acIdx])
+
+  @@map("j3t_ai_consulting")
+}
+
+model AiV3TtsRecord {
+  idx        Int      @id @default(autoincrement()) @map("idx")
+  textHash   String   @db.VarChar(64) @map("text_hash")
+  ttsText    String   @db.Text @map("tts_text")
+  s3Key      String   @db.VarChar(500) @map("s3_key")
+  fileSize   Int?     @map("file_size")
+  timepoints String?  @db.Text @map("timepoints")
+  voicePersonality  String   @default("ko-KR-Wavenet-A") @db.VarChar(50) @map("voice_personality")
+  createdAt  DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @db.DateTime @map("created_at")
+
+  @@unique([textHash, voicePersonality], map: "uk_text_voice")
+  @@index([ttsText(length: 100)], map: "idx_text")
+  @@map("ai_v3_tts_records")
+}
+
+model AiV3SystemNotice {
+  noticeId        Int       @id @default(autoincrement()) @map("notice_id") @db.UnsignedInt
+  title           String?   @map("title") @db.VarChar(200)
+  contents        String?   @map("contents") @db.Text
+  isPushAlert     Boolean   @default(false) @map("is_push_alert")
+  startAt         DateTime  @map("start_at")
+  endAt           DateTime? @map("end_at")
+  displayStartAt  DateTime  @map("display_start_at")
+  displayEndAt    DateTime? @map("display_end_at")
+  isDeleted       Boolean   @default(false) @map("is_deleted")
+  createdAt       DateTime  @default(dbgenerated("CURRENT_TIMESTAMP")) @db.DateTime(0) @map("created_at")
+  updatedAt       DateTime  @default(dbgenerated("CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP")) @map("updated_at") @db.DateTime(0)
+  
+  @@index([displayStartAt, displayEndAt, isDeleted], map: "idx_display_notices")
+  @@map("ai_v3_system_notice")
+}
+
+model J3tAiCate {
+  acIdx        Int      @id @default(autoincrement()) @map("ac_idx")
+  acName       String   @db.VarChar(45) @map("ac_name")
+  acSort       Int      @default(0) @map("ac_sort")
+  acSex        String   @default("W") @db.Char(2) @map("ac_sex")
+  acDna        String   @default("N") @db.Char(2) @map("ac_dna")
+  acUse        String   @default("Y") @db.Char(2) @map("ac_use")
+  acLastAsIdx  Int      @map("ac_last_as_idx")
+  acEdtDate    DateTime @db.DateTime(0) @map("ac_edt_date")
+  acRegDate    DateTime @db.DateTime(0) @map("ac_reg_date")
+
+  // 역방향 관계 추가
+  consultings  J3tAiConsulting[]
+  videos       J3tAiVideo[]
+
+  @@map("j3t_ai_cate")
+}
+
+model J3tAiVideo {
+  avIdx        Int      @id @default(autoincrement()) @map("av_idx")
+  avAcIdx      Int      @map("av_ac_idx")
+  avInfo       String   @db.VarChar(250) @map("av_info")
+  avThum       String   @db.VarChar(250) @map("av_thum")
+  avPath       String   @db.VarChar(250) @map("av_path")
+  avSex        String   @default("W") @db.Char(2) @map("av_sex")
+  avUse        String   @default("Y") @db.Char(2) @map("av_use")
+  avLastAsIdx  Int      @map("av_last_as_idx")
+  avEdtDate    DateTime @db.DateTime(0) @map("av_edt_date")
+  avRegDate    DateTime @db.DateTime(0) @map("av_reg_date")
+
+  // 관계 추가
+  category        J3tAiCate @relation(fields: [avAcIdx], references: [acIdx])
+
+  @@map("j3t_ai_video")
+}
+
+//재등록/리턴 고객에 대한 시청 설정 정보
+model AiV3MemberReset {
+  idx         Int      @id @default(autoincrement()) @map("idx")
+  memId       String   @db.VarChar(20) @map("mem_id")
+  ctrId       Int      @map("ctr_id")
+  choiceType  AiV3MemberResetChoiceType @map("choice_type")
+  createdAt   DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @db.DateTime(0) @map("created_at")
+  updatedAt   DateTime @default(dbgenerated("CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP")) @db.DateTime(0) @map("updated_at")
+
+  @@index([memId], map: "idx_ai_v3_member_reset_mem_id")
+  @@index([ctrId], map: "idx_ai_v3_member_reset_ctr_id")
+  @@unique([memId, ctrId], map: "uniq_ai_v3_member_reset_mem_ctr")
+  @@map("ai_v3_member_reset")
+}
+
+enum AiV3MemberResetChoiceType {
+  RESET
+  RESUME
+}
+
+// 회원별 락 관리
+model AiV3MemberLock {
+  idx       Int      @id @default(autoincrement()) @map("idx")
+  memId     String  @map("mem_id") @db.VarChar(20)
+  lockYn    YesNo   @default(Y) @map("lock_yn")
+  alwaysUnlockYn YesNo @default(N) @map("always_unlock_yn")
+  createdAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @db.DateTime(0) @map("created_at")
+  updatedAt DateTime @default(dbgenerated("CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP")) @db.DateTime(0) @map("updated_at")
+
+  @@unique([memId], map: "ai_v3_member_lock_mem_id_IDX")
+  @@map("ai_v3_member_lock")
+}
+
+model J2tMemberExtend {
+  memId                    String                        @id @map("mem_id") @db.VarChar(20)
+  memIdx                   Int?                          @map("mem_idx")
+  cusId                    Int?                          @map("cus_id")
+  cssId                    Int?                          @map("css_id")
+  memBirthYear             String?                       @map("mem_birthYear") @db.VarChar(64)
+  memBirthdayEnc           String?                       @map("mem_birthday_enc") @db.VarChar(64)
+  memBirthType             J2tMemberExtendMemBirthType?  @default(S) @map("mem_birthType")
+  memSexEnc                String?                       @map("mem_sex_enc") @db.VarChar(64)
+  zipBldgId                String                        @default("") @map("zip_bldgID") @db.VarChar(25)
+  memZipCode               String?                       @default("") @map("mem_zipCode") @db.VarChar(7)
+  zipPostNo                String                        @default("") @map("zip_postNo") @db.VarChar(5)
+  memAddr1                 String?                       @default("") @map("mem_addr1") @db.VarChar(256)
+  memAddr2                 String?                       @default("") @map("mem_addr2") @db.VarChar(256)
+  memPostYn                J2tMemberExtendMemPostYn      @default(N) @map("mem_postYN")
+  memJob                   String?                       @map("mem_job") @db.VarChar(4)
+  memJobMemo               String?                       @default("") @map("mem_jobMemo") @db.VarChar(300)
+  memTelNoEnc              String?                       @map("mem_telNo_enc") @db.VarChar(64)
+  memFaxNo                 String?                       @map("mem_faxNo") @db.VarChar(20)
+  memPwdQuestion           String?                       @map("mem_pwdQuestion") @db.VarChar(4)
+  memPwdAnswer             String?                       @map("mem_pwdAnswer") @db.VarChar(80)
+  memCompany               String?                       @map("mem_company") @db.VarChar(100)
+  memDept                  String?                       @map("mem_dept") @db.VarChar(50)
+  memJobPosition           String?                       @map("mem_jobPosition") @db.VarChar(20)
+  memHeight                String                        @default("0") @map("mem_height") @db.VarChar(10)
+  memBloodType             String?                       @map("mem_bloodType") @db.VarChar(2)
+  memConstitution          String?                       @map("mem_constitution") @db.VarChar(10)
+  memNowWeight             Float                         @default(0) @map("mem_nowWeight") @db.Float
+  memAvgWeight             Float                         @default(0) @map("mem_avgWeight") @db.Float
+  memMinWeight             Float                         @default(0) @map("mem_minWeight") @db.Float
+  memMaxWeight             Float                         @default(0) @map("mem_maxWeight") @db.Float
+  memWishWeight            Float                         @default(0) @map("mem_wishWeight") @db.Float
+  memRecherWeight          Float                         @default(0) @map("mem_recherWeight") @db.Float
+  memManagePoint           String?                       @default("") @map("mem_managePoint") @db.VarChar(50)
+  memFoodCode              String?                       @default("") @map("mem_foodCode") @db.VarChar(60)
+  memMarriedYn             J2tMemberExtendMemMarriedYn?  @default(N) @map("mem_marriedYN")
+  memJoinType              String                        @default("P") @map("mem_joinType") @db.Char(1)
+  memComZipCode            String?                       @map("mem_comZipCode") @db.VarChar(7)
+  memComAddr1              String?                       @map("mem_comAddr1") @db.VarChar(256)
+  memComAddr2              String?                       @map("mem_comAddr2") @db.VarChar(256)
+  memComnum                String?                       @map("mem_comnum") @db.VarChar(15)
+  memComtel                String?                       @map("mem_comtel") @db.VarChar(20)
+  memCeo                   String?                       @map("mem_ceo") @db.VarChar(50)
+  memMarriedDate           DateTime?                     @map("mem_marriedDate") @db.Date
+  memBrcId                 String?                       @default("") @map("mem_brc_id") @db.VarChar(10)
+  memBrcSelDate            DateTime?                     @default(dbgenerated("'0000-00-00 00:00:00'")) @map("mem_brc_selDate") @db.DateTime(0)
+  memBuzzType              String?                       @default("") @map("mem_buzzType") @db.VarChar(4)
+  memBuzzStartDate         DateTime?                     @default(dbgenerated("'0000-00-00'")) @map("mem_buzzStartDate") @db.Date
+  memBuzzEndDate           DateTime?                     @default(dbgenerated("'0000-00-00'")) @map("mem_buzzEndDate") @db.Date
+  memIdIntegrationLog      String?                       @default("") @map("mem_id_integration_log") @db.VarChar(100)
+  memObesityType           String?                       @default("") @map("mem_obesity_type") @db.VarChar(3)
+  memObesityTypeEnc        String?                       @map("mem_obesity_type_enc") @db.VarChar(128)
+  memFatType               String?                       @default("") @map("mem_fat_type") @db.VarChar(3)
+  memFatTypeEnc            String?                       @map("mem_fat_type_enc") @db.VarChar(128)
+  memDietConcept           String?                       @default("") @map("mem_diet_concept") @db.VarChar(4)
+  memProfileType           String?                       @default("") @map("mem_profileType") @db.VarChar(4)
+  memWorkPtn               Int                           @default(0) @map("mem_work_ptn") @db.TinyInt
+  memWorkStartTime         String?                       @map("mem_work_start_time") @db.VarChar(5)
+  memWorkEndTime           String?                       @map("mem_work_end_time") @db.VarChar(5)
+  memMinAge                Int?                          @default(0) @map("mem_min_age")
+  memMaxAge                Int?                          @default(0) @map("mem_max_age")
+  memDietWeight            Int?                          @default(0) @map("mem_diet_weight")
+  memDietWeightYn          String?                       @default("N") @map("mem_diet_weightYN") @db.Char(1)
+  memMinWeightReason       String?                       @map("mem_min_weight_reason") @db.VarChar(1000)
+  memCurrentAge            Int?                          @default(0) @map("mem_current_age")
+  memWeekendActivYn        String?                       @default("N") @map("mem_weekend_activYN") @db.Char(1)
+  memChildbirthYn          J2tMemberExtendMemChildbirthYn @default(N) @map("mem_childbirthYN")
+  memChildCnt              Int?                          @default(0) @map("mem_child_cnt") @db.TinyInt
+  memBreastfeedingYn       String?                       @default("N") @map("mem_breastfeedingYN") @db.Char(1)
+  memPregdiabYn            String?                       @default("N") @map("mem_pregdiabYN") @db.Char(1)
+  memPregoxemiaYn          String?                       @default("N") @map("mem_pregoxemiaYN") @db.Char(1)
+  memMensYn                String?                       @default("N") @map("mem_mensYN") @db.Char(1)
+  memMensYnEnc             String?                       @default("6B+UJWXCI/Ry8SsogTv+bQ==") @map("mem_mensYN_enc") @db.VarChar(128)
+  memMensEndYear           String?                       @map("mem_mens_end_year") @db.VarChar(4)
+  memMensIrregYn           String?                       @default("N") @map("mem_mens_irregYN") @db.Char(1)
+  memMensIrregYear         String?                       @map("mem_mens_irreg_year") @db.VarChar(20)
+  memPmsYn                 String?                       @default("N") @map("mem_pmsYN") @db.Char(1)
+  memMensCycle             Int?                          @default(0) @map("mem_mens_cycle")
+  memHormonesYn            String?                       @default("N") @map("mem_hormonesYN") @db.Char(1)
+  memHormonesYnEnc         String?                       @default("6B+UJWXCI/Ry8SsogTv+bQ==") @map("mem_hormonesYN_enc") @db.VarChar(128)
+  memReinstDate            DateTime?                     @map("mem_reinst_date") @db.DateTime(0)
+  memReinstYn              String?                       @default("N") @map("mem_reinstYN") @db.Char(1)
+  memPmsWeight             String?                       @map("mem_pms_weight") @db.VarChar(10)
+  memPmsFood               String?                       @default("") @map("mem_pms_food") @db.VarChar(10)
+  memLastManagedYear       String?                       @map("mem_last_managedYear") @db.VarChar(4)
+  memExistingcusYn         String?                       @default("N") @map("mem_existingcusYN") @db.Char(1)
+  memWorkRegularYn         String?                       @default("Y") @map("mem_workRegularYN") @db.Char(1)
+  memHealthyWeight         Float                         @default(0) @map("mem_healthyWeight") @db.Float
+  memReRegistType          String?                       @map("mem_reRegist_type") @db.VarChar(10)
+  member                   J2tMember                     @relation(fields: [memId], references: [memId])
+
+  @@index([memJob], map: "mem_job")
+  @@index([memZipCode], map: "mem_zipCode")
+  @@index([memHeight], map: "mem_height")
+  @@index([memBloodType], map: "mem_bloodType")
+  @@index([memConstitution], map: "mem_constitution")
+  @@index([memBrcId], map: "mem_brc_id")
+  @@map("j2t_member_extend")
+}
+
+enum J2tMemberExtendMemBirthType {
+  S
+  L
+}
+
+enum J2tMemberExtendMemPostYn {
+  Y
+  N
+}
+
+enum J2tMemberExtendMemMarriedYn {
+  Y
+  N
+}
+
+enum J2tMemberExtendMemChildbirthYn {
+  Y
+  N
+}
+
+// IP 기반 지점 매핑 테이블
+model J3tAiBranchIp {
+  ipIdx     Int       @id @default(autoincrement()) @map("ip_idx")
+  ipStfId   String?   @map("ip_stf_id") @db.VarChar(20)
+  ipBrcId   String?   @map("ip_brc_id") @db.VarChar(10)
+  ipAddress String    @map("ip_address") @db.VarChar(25)
+  ipMeno    String?   @map("ip_meno") @db.VarChar(100)
+  ipUpDate  DateTime? @map("ip_up_date") @db.DateTime(0)
+  ipRegDate DateTime  @map("ip_reg_date") @db.DateTime(0)
+  ipRange   String?   @map("ip_range") @db.VarChar(50)
+
+  @@map("j3t_ai_branch_ip")
+}
+
+// 지점 정보 테이블
+model J2tBranch {
+  brcId              String    @id @map("brc_id") @db.VarChar(10)
+  brcSapId           String?   @map("brc_sapId") @db.VarChar(45)
+  brcSapPositionId   String?   @map("brc_sapPositionId") @db.VarChar(45)
+  brcArea            String    @default("") @map("brc_area") @db.VarChar(10)
+  brcName            String    @map("brc_name") @db.VarChar(30)
+  brcEngName         String    @map("brc_engName") @db.VarChar(30)
+  brcType            String    @default("B") @map("brc_type") @db.Char(1)
+  stfId              String    @default("") @map("stf_id") @db.VarChar(20)
+  stfId2             String    @default("") @map("stf_id2") @db.VarChar(20)
+  brcStaffName       String    @default("") @map("brc_staffName") @db.VarChar(20)
+  brcPostnum         String    @default("") @map("brc_postnum") @db.Char(7)
+  zipBldgId          String    @default("") @map("zip_bldgID") @db.VarChar(25)
+  zipPostNo          String    @default("") @map("zip_postNo") @db.VarChar(5)
+  brcAddress         String    @default("") @map("brc_address") @db.VarChar(200)
+  brcDirection       String?   @map("brc_direction") @db.Text
+  brcAddressEng      String    @default("") @map("brc_addressEng") @db.VarChar(200)
+  brcDirectionEng    String?   @map("brc_directionEng") @db.Text
+  brcDirectionUrl    String    @default("") @map("brc_directionUrl") @db.VarChar(100)
+  brcDirectionImage  String    @default("") @map("brc_directionImage") @db.VarChar(100)
+  brcParking         String    @default("") @map("brc_parking") @db.VarChar(300)
+  brcSeq             Int       @default(99999) @map("brc_seq")
+  brcStartTime       DateTime  @map("brc_startTime") @db.Time
+  brcEndTime         DateTime  @map("brc_endTime") @db.Time
+  brcUrl             String    @default("") @map("brc_url") @db.VarChar(200)
+  brcUrlBlog         String    @default("") @map("brc_urlBlog") @db.VarChar(200)
+  brcUrlSns          String    @default("") @map("brc_urlSNS") @db.VarChar(200)
+  brcUrlCafe         String    @default("") @map("brc_urlCafe") @db.VarChar(200)
+  brcUrlKakao        String    @default("") @map("brc_urlKakao") @db.VarChar(200)
+  brcOpenKakao       String    @default("") @map("brc_openKakao") @db.VarChar(50)
+  brcEmail           String    @default("") @map("brc_email") @db.VarChar(200)
+  brcTel             String    @default("") @map("brc_tel") @db.VarChar(20)
+  brcTelDirect       String    @default("") @map("brc_telDirect") @db.VarChar(13)
+  brcTelDirectSms    String    @default("") @map("brc_telDirectSms") @db.VarChar(13)
+  brcFax             String    @default("") @map("brc_fax") @db.VarChar(20)
+  brcSmsType         String    @default("S") @map("brc_smsType") @db.Char(1)
+  brcSmsImage        String    @map("brc_smsImage") @db.VarChar(100)
+  brcMaxService      Int       @default(0) @map("brc_maxService")
+  brcMaxWaiter       Int       @default(0) @map("brc_maxWaiter")
+  brcManMaxService   Int       @default(0) @map("brc_man_maxService")
+  brcManMaxWaiter    Int       @default(0) @map("brc_man_maxWaiter")
+  brcMaxCounsel      Int       @default(0) @map("brc_maxCounsel")
+  brcUseYn           String    @default("N") @map("brc_useYN") @db.Char(1)
+  brcManUseYn        String    @default("N") @map("brc_manUseYN") @db.Char(1)
+  brcCloseYn         String    @default("N") @map("brc_closeYN") @db.Char(1)
+  brcContactYn       String    @default("Y") @map("brc_contactYN") @db.Char(1)
+  brcExUseYn         String    @default("N") @map("brc_ex_useYN") @db.Char(1)
+  brcRoomYn          String    @default("N") @map("brc_roomYN") @db.Char(1)
+  brcPowderYn        String?   @map("brc_powderYN") @db.Char(1)
+  brcSmsCounselYn    String    @default("N") @map("brc_smsCounselYN") @db.Char(1)
+  brcManReserveYn    String    @default("N") @map("brc_manReserveYN") @db.Char(1)
+  brcExMaxService    Int       @default(0) @map("brc_ex_maxService")
+  brcExMaxWaiter     Int       @default(0) @map("brc_ex_maxWaiter")
+  brcRoomCount       Int       @map("brc_roomCount")
+  brcOpenDate        DateTime? @map("brc_openDate") @db.Date
+  brcCloseDate       DateTime? @map("brc_closeDate") @db.Date
+  brcRoomDate        DateTime? @map("brc_roomDate") @db.Date
+  brcRegDate         DateTime  @default(now()) @map("brc_regDate")
+  brcUdtDate         DateTime  @default(now()) @updatedAt @map("brc_udtDate")
+  brcContents        String?   @map("brc_contents") @db.Text
+  brcEngContent      String?   @map("brc_engContent") @db.Text
+  brcAppContents     String?   @map("brc_app_contents") @db.Text
+  branchUid          Int       @default(0) @map("branch_uid")
+  brcShopThumbnail   String    @map("brc_shopThumbnail") @db.VarChar(100)
+  brcShopImg1        String    @map("brc_shopImg1") @db.VarChar(100)
+  brcShopImg2        String    @map("brc_shopImg2") @db.VarChar(100)
+  brcShopImg3        String    @map("brc_shopImg3") @db.VarChar(100)
+  brcShopImg4        String    @map("brc_shopImg4") @db.VarChar(100)
+  brcShopImg5        String    @map("brc_shopImg5") @db.VarChar(100)
+  brcShopImg6        String    @map("brc_shopImg6") @db.VarChar(100)
+  brcShopImg7        String    @map("brc_shopImg7") @db.VarChar(100)
+  brcShopImg8        String    @map("brc_shopImg8") @db.VarChar(100)
+  brcShopImg9        String    @map("brc_shopImg9") @db.VarChar(100)
+  cpnCode            String?   @default("J") @map("cpn_code") @db.Char(1)
+  brcBarcodeYn       String    @default("Y") @map("brc_barcodeYN") @db.Char(1)
+  brcVisitOpenDate   DateTime? @map("brc_visit_openDate") @db.Date
+  brcTellOpenDate    DateTime? @map("brc_tell_openDate") @db.Date
+  brcSnsOpenDate     DateTime? @map("brc_sns_openDate") @db.Date
+  brcMid             String?   @default("juvinihb00") @map("brc_mid") @db.VarChar(100)
+  brcTid             String?   @default("1669689998515") @map("brc_tid") @db.VarChar(100)
+  brcBaseAddress     String    @default("") @map("brc_base_address") @db.VarChar(200)
+  brcDetailAddress   String    @default("") @map("brc_detail_address") @db.VarChar(200)
+
+  // Relations
+  contracts  J2tContract[]
+  costSheets J2tFormCostSheet[]
+  staff      J2tStaff[]
+  dailyworks J2tDailyworks[]
+
+  @@map("j2t_branch")
+  @@index([brcStartTime, brcEndTime], map: "idx_j2t_branch_time_range")
+}
+
+model J2tAiCMcMatching {
+  idx      Int      @id @default(autoincrement())
+  mentCode String   @map("ment_code") @db.VarChar(7)
+  type     String   @default("n") @db.Char(2)
+  chapter  String   @db.VarChar(5)
+  gender   String   @default("F,M") @db.VarChar(10)
+  title    String   @db.VarChar(100)
+  regDate  DateTime @map("reg_date") @db.DateTime(0)
+
+  @@map("j2t_ai_c_mc_matching")
+}
+
+// 상담 정보 테이블
+model J2tCounsel {
+  cusId            Int      @id @default(autoincrement()) @map("cus_id")
+  brcId            String   @map("brc_id") @db.VarChar(10)
+  memId            String?  @map("mem_id") @db.VarChar(20)
+  cusUserNameEnc   String?  @map("cus_userName_enc") @db.VarChar(256)
+  cusDate          DateTime @map("cus_date") @db.Date
+  cusDateLog       DateTime? @map("cus_dateLog") @db.Date
+  cusDateDesc      String   @default("") @map("cus_dateDesc") @db.VarChar(100)
+  cusTime          DateTime @map("cus_time") @db.Time(0)
+  cusVisit         String   @default("CV02") @map("cus_visit") @db.VarChar(4)
+  cusType          String   @map("cus_type") @db.VarChar(4)
+  cusRsvType       j2t_counsel_cus_rsvType @default(R) @map("cus_rsvType")
+  cusPurposeType   String   @default("") @map("cus_purposeType") @db.VarChar(4)
+  cusMemId         String   @default("") @map("cus_mem_id") @db.VarChar(20)
+  cusClass         j2t_counsel_cus_class @default(J) @map("cus_class")
+  cusStatus        String   @default("CS01") @map("cus_status") @db.VarChar(4)
+  cusStatus2       String   @default("") @map("cus_status2") @db.VarChar(6)
+  cusStatus2Etc    String   @default("") @map("cus_status2_etc") @db.VarChar(1000)
+  cusStressCheckYN j2t_counsel_cus_stress_checkYN @default(N) @map("cus_stress_checkYN")
+  cusInbodyCheckYN j2t_counsel_cus_inbody_checkYN @default(N) @map("cus_inbody_checkYN")
+  cusDateChgYN     j2t_counsel_cus_dateChgYN @default(N) @map("cus_dateChgYN")
+  cusWritePosition String   @map("cus_writePosition") @db.VarChar(4)
+  cstChannel       String?  @default("") @map("cst_channel") @db.VarChar(30)
+  cstPosition      String?  @default("") @map("cst_position") @db.VarChar(30)
+  cstRefId         String?  @default("") @map("cst_ref_id") @db.VarChar(30)
+  cusPath          String   @default("") @map("cus_path") @db.VarChar(20)
+  stfId            String   @default("") @map("stf_id") @db.VarChar(20)
+  ctrId            Int      @default(0) @map("ctr_id")
+  cssId            Int      @default(0) @map("css_id")
+  slbyId           Int?     @map("slby_id")
+  ordNum           String   @default("") @map("ord_num") @db.Char(11)
+  advParentId      Int      @default(0) @map("adv_parentID")
+  advId            Int      @default(0) @map("adv_id")
+  advParentId2     Int      @default(0) @map("adv_parentID2")
+  advId2           Int      @default(0) @map("adv_id2")
+  cusMemo          String?  @default("") @map("cus_memo") @db.VarChar(200)
+  cusCheckinDate   DateTime @default(dbgenerated("'0000-00-00 00:00:00'")) @map("cus_checkinDate") @db.DateTime(0)
+  cusBrcMemo       String?  @map("cus_brcMemo") @db.Text
+  cusRegDate       DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @map("cus_regDate") @db.DateTime(0)
+  cusUdtDate       DateTime @default(dbgenerated("'0000-00-00 00:00:00'")) @map("cus_udtDate") @db.DateTime(0)
+  cusStatusCctv    String?  @map("cus_status_cctv") @db.VarChar(4)
+  ctdId            Int?     @map("ctd_id")
+  bchId            Int?     @map("bch_id")
+
+  @@index([brcId], map: "brc_id")
+  @@index([cusDate], map: "cus_date")
+  @@index([cusStatus], map: "cus_status")
+  @@index([cusTime], map: "cus_time")
+  @@index([brcId, cusDate], map: "idx_counsel_brc_date")
+  @@index([brcId, cusDate, cusStatus], map: "idx_counsel_brc_date_status")
+  @@index([brcId, cusStatus], map: "idx_counsel_brc_status")
+  @@index([cusDate, cusStatus], map: "idx_counsel_date_status")
+  @@index([cusStatus, cusDate], map: "idx_counsel_status_date")
+  @@index([ctrId], map: "j2t_counsel_idx01")
+  @@index([cssId], map: "j2t_counsel_idx02")
+  @@index([memId], map: "mem_id")
+
+  @@map("j2t_counsel")
+}
+
+enum j2t_counsel_cus_rsvType {
+  R
+  C
+}
+
+enum j2t_counsel_cus_class {
+  J
+  C
+}
+
+enum j2t_counsel_cus_stress_checkYN {
+  EMPTY_ENUM_VALUE @map("")
+  Y
+  N
+  R
+}
+
+enum j2t_counsel_cus_inbody_checkYN {
+  EMPTY_ENUM_VALUE @map("")
+  Y
+  N
+  R
+}
+
+enum j2t_counsel_cus_dateChgYN {
+  Y
+  N
+}
+
+// 챕터 시청 이력 테이블 (신규)
+model AiV3ChapterStatus {
+  id                  Int             @id @default(autoincrement()) @map("id")
+  memId               String          @map("mem_id") @db.VarChar(20)
+  ctrId               Int             @default(0) @map("ctr_id") @db.UnsignedInt
+  refId               Int             @default(0) @map("ref_id") @db.UnsignedInt
+  chapter             Int             @map("chapter") @db.UnsignedInt
+  page                Int             @default(0) @map("page")
+  chapterOpenType     ChapterOpenType @default(TODAY) @map("chapter_open_type")
+  isContentsCompleted YesNo           @default(N) @map("is_contents_completed")
+  isVisitReservation  YesNo           @default(Y) @map("is_visit_reservation")
+  completedAt         DateTime?       @map("completed_at") @db.DateTime(0)
+  isCustomizedViewed  YesNo           @default(N) @map("is_customized_viewed")
+  createdAt           DateTime        @default(dbgenerated("CURRENT_TIMESTAMP")) @map("created_at") @db.DateTime(0)
+  updatedAt           DateTime        @default(dbgenerated("CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP")) @map("updated_at") @db.DateTime(0)
+
+  @@index([memId], map: "ai_v3_chapter_status_mem_id_IDX")
+  @@index([ctrId], map: "ai_v3_chapter_status_ctr_id_IDX")
+  @@index([refId], map: "ai_v3_chapter_status_ref_id_IDX")
+  @@map("ai_v3_chapter_status")
+}
+
+enum ChapterOpenType {
+  TODAY    // 오늘의 챕터
+  EXTRA    // 추가 시청 챕터
+  UNLOCK   // 전체 오픈(잠금해제)
+}
+
+model J3tRuleProgressHistory {
+  rulephIdx BigInt     @id @default(autoincrement()) @map("ruleph_idx")
+  mrIdx     BigInt     @map("mr_idx")
+  memId     String     @map("mem_id") @db.VarChar(20)
+  brcId     String?    @map("brc_id") @db.VarChar(10)
+  ctrId     Int?       @map("ctr_id")
+  ctdId     Int?       @map("ctd_id")
+  stfId     String?    @map("stf_id") @db.VarChar(20)
+  goalType  String?    @default("G") @map("goal_type") @db.Char(1)
+  isHoliday String?    @map("Is_holiday") @db.Char(1)
+  ruleDate  String     @map("rule_date") @db.VarChar(20)
+  ruleDays  Int        @map("rule_days")
+  type      String     @db.VarChar(4)
+  breakfast Int?
+  lunch     Int?
+  dinner    Int?
+  wakeup    Int?
+  sleep     Int?
+  water     Int?
+  stepcount Int?
+  total     Int?
+  regDate   DateTime   @default(dbgenerated("CURRENT_TIMESTAMP")) @map("regDate")
+
+  @@index([memId], map: "j3t_rule_progress_history_IDX001")
+  @@index([type], map: "j3t_rule_progress_history_IDX002")
+  @@index([ruleDate], map: "j3t_rule_progress_history_IDX003")
+  @@index([memId, type, goalType, ruleDate, isHoliday], map: "idx_j3t_rule_progress_history_04")
+  @@map("j3t_rule_progress_history")
+}
+
+enum IsHoliday {
+  Y
+  N
+}
+
+enum YesNo {
+  Y
+  N
+}
+
+enum PublicHolidayTime {
+  A
+  P
+}
+
+model J3tAiContent {
+  actIdx      Int      @id @default(autoincrement()) @map("act_idx")
+  actAcstIdx  Int      @map("act_acst_idx")
+  actType     String   @db.VarChar(10) @map("act_type")
+  actKeyword  String   @db.VarChar(150) @map("act_keyword")
+  actTitle    String   @db.VarChar(150) @map("act_title")
+  actInfo     String   @db.VarChar(250) @map("act_info")
+  actContent  String   @db.Text @map("act_content")
+  actSubInfo  String   @db.VarChar(150) @map("act_sub_info")
+  actEdtDate  DateTime @db.DateTime(0) @map("act_edt_date")
+  actRegDate  DateTime @db.DateTime(0) @map("act_reg_date")
+
+  @@map("j3t_ai_content")
+}
+
+model J3tAiMent {
+  amIdx      Int    @id @default(autoincrement()) @map("am_idx")
+  amAcstIdx  Int    @map("am_acst_idx")
+  amType     String @db.VarChar(10) @map("am_type")
+  amSort     Int    @map("am_sort")
+  amMent     String @db.Text @map("am_ment")
+  amEdtDate  DateTime @db.DateTime(0) @map("am_edt_date")
+  amRegDate  DateTime @db.DateTime(0) @map("am_reg_date")
+
+  @@map("j3t_ai_ment")
+}
+model J2tAddiction {
+  adtId        String   @id @map("adt_id") @db.VarChar(4)
+  adtTitle     String   @map("adt_title") @db.VarChar(200)
+  cnpId        String   @map("cnp_id") @db.VarChar(4)
+  adtSeq       Int      @default(0) @map("adt_seq")
+  adtQuestion  String   @map("adt_question") @db.Text
+  stfId        String   @map("stf_id") @db.VarChar(20)
+  adtGender    String?  @map("adt_gender") @db.Char(1)
+  adtDesc      String   @map("adt_desc") @db.VarChar(1000)
+  adtServiceYN String   @map("adt_serviceYN") @db.Char(1)
+  adtDropYN    String   @default("N") @map("adt_dropYN") @db.Char(1)
+  adtDropDate  DateTime @map("adt_dropDate")
+  adtRegDate   DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @map("adt_regDate")
+  adtUdtDate   DateTime @updatedAt @map("adt_udtDate")
+
+  @@map("j2t_addiction")
+}
+
+model J2tAddictionResult {
+  adrId          Int       @id @default(autoincrement()) @map("adr_id")
+  adtId          String?   @map("adt_id") @db.VarChar(4)
+  adrGender      String?   @map("adr_gender") @db.VarChar(1)
+  adrNo          Int       @default(0) @map("adr_no")
+  adrPoint1      Int       @default(0) @map("adr_point1")
+  adrPoint2      Int       @default(0) @map("adr_point2")
+  adrTitle       String    @map("adr_title") @db.VarChar(200)
+  adrTitleDesc   String    @map("adr_titleDesc") @db.VarChar(400)
+  adrMent        String    @map("adr_ment") @db.VarChar(2000)
+  adrSolution    String    @map("adr_solution") @db.Text
+  adrSolutionDesc String   @map("adr_solutionDesc") @db.Text
+  stfId          String?   @map("stf_id") @db.VarChar(20)
+  adrRegDate     DateTime? @default(dbgenerated("CURRENT_TIMESTAMP")) @map("adr_regDate")
+  adrUdtDate     DateTime? @updatedAt @map("adr_udtDate")
+
+  @@index([adtId], map: "x01_j2t_addiction_result")
+  @@map("j2t_addiction_result")
+}
+
+model J2tAddictionItem {
+  adiId            Int       @id @default(autoincrement()) @map("adi_id")
+  adtId            String    @map("adt_id") @db.VarChar(4)
+  memId            String    @map("mem_id") @db.VarChar(20)
+  ctrId            Int?      @map("ctr_id")
+  ctdId            Int?      @map("ctd_id")
+  rsvId            Int?      @map("rsv_id")
+  brcId            String?   @map("brc_id") @db.VarChar(10)
+  adiType          String?   @map("adi_type") @db.VarChar(10)
+  adiPoint         Int       @default(0) @map("adi_point")
+  adiWritePosition String?   @map("adi_writePosition") @db.VarChar(4)
+  adiCheckPosition String?   @map("adi_checkPosition") @db.VarChar(4)
+  adiCheckYN       String    @default("N") @map("adi_checkYN") @db.Char(1)
+  adiDelYN         String    @default("N") @map("adi_delYN") @db.Char(1)
+  adiMemo          String?   @map("adi_memo") @db.VarChar(2000)
+  adiRegDate       DateTime  @default(dbgenerated("CURRENT_TIMESTAMP")) @map("adi_regDate")
+  adiUdtDate       DateTime  @updatedAt @map("adi_udtDate")
+  adiDispYN        String    @default("N") @map("adi_dispYN") @db.Char(1)
+  adiExposeDate    DateTime? @map("adi_exposeDate")
+  adiCheckDate     DateTime? @map("adi_checkDate")
+  stfId            String?   @map("stf_id") @db.VarChar(20)
+
+  @@index([memId], map: "j2t_addiction_item_idx01")
+  @@index([adtId], map: "j2t_addiction_item_idx02")
+  @@map("j2t_addiction_item")
+}
+
+model J2tSurvey {
+  svyId      Int       @id @default(autoincrement()) @map("svy_id") @db.UnsignedInt
+  svySite    String?   @default("J") @map("svy_site") @db.Char(1)
+  svyType    String    @map("svy_type") @db.VarChar(3)
+  svyTitle   String?   @map("svy_title") @db.VarChar(300)
+  svyDesc    String?   @map("svy_desc") @db.VarChar(150)
+  svyStart   DateTime? @map("svy_start") @db.Date
+  svyEnd     DateTime? @map("svy_end") @db.Date
+  svyCount   Int?      @default(0) @map("svy_count")
+  svyGubun   String?   @default("M") @map("svy_gubun") @db.Char(1)
+  svyRegDate DateTime? @default(dbgenerated("CURRENT_TIMESTAMP")) @map("svy_regDate")
+
+  // Relations
+  surveyItems    J2tSurveyItems[]
+  surveyEntries  J2tSurveyEntries[]
+  surveyResults  J2tSurveyResult[]
+
+  @@map("j2t_survey")
+}
+
+model J2tSurveyItems {
+  sviId       Int     @id @default(autoincrement()) @map("svi_id") @db.UnsignedInt
+  svyId       Int     @map("svy_id") @db.UnsignedInt
+  sviSeq      Int     @default(0) @map("svi_seq")
+  sviType     String  @map("svi_type") @db.VarChar(45)
+  sviModule   String  @map("svi_module") @db.VarChar(20)
+  sviSubTitle String  @map("svi_subTitle") @db.VarChar(200)
+  sviTitle    String  @map("svi_title") @db.VarChar(1000)
+  sviFlag     String  @map("svi_flag") @db.Char(1)
+  sviPlace    String? @map("svi_place") @db.VarChar(5)
+  sviGubun    String? @map("svi_gubun") @db.VarChar(10)
+  sviJob      String? @map("svi_job") @db.VarChar(10)
+  sviReply    String? @map("svi_reply") @db.VarChar(1000)
+
+  // Relations
+  j2tSurvey        J2tSurvey         @relation(fields: [svyId], references: [svyId])
+  j2tSurveyEntries J2tSurveyEntries[]
+
+  @@map("j2t_survey_items")
+}
+
+model J2tSurveyEntries {
+  sveId    Int    @id @default(autoincrement()) @map("sve_id") @db.UnsignedInt
+  svyId    Int    @map("svy_id") @db.UnsignedInt
+  sviId    Int    @map("svi_id") @db.UnsignedInt
+  sveSeq   Int    @default(0) @map("sve_seq")
+  sveTitle String @map("sve_title") @db.VarChar(400)
+  sveFlag  YesNo  @default(Y) @map("sve_flag")
+  sveScore String @map("sve_score") @db.VarChar(3)
+
+  // Relations
+  j2tSurvey      J2tSurvey      @relation(fields: [svyId], references: [svyId])
+  j2tSurveyItems J2tSurveyItems @relation(fields: [sviId], references: [sviId])
+
+  @@index([sveId, svyId, sviId], map: "Index_2")
+  @@map("j2t_survey_entries")
+}
+
+
+model J2tSurveyResult {
+  svrId           Int     @id @default(autoincrement()) @map("svr_id")
+  svyId           Int     @map("svy_id")
+  svyTypeNo       String  @default("") @map("svy_TypeNo") @db.VarChar(4)
+  svyType         String  @map("svy_type") @db.VarChar(3)
+  brcId           String  @map("brc_id") @db.VarChar(10)
+  memId           String  @map("mem_id") @db.VarChar(20)
+  memIdx          Int?    @map("mem_idx")
+  cusId           Int?    @map("cus_id")
+  ctdId           Int     @map("ctd_id")
+  ctdManageCnt    Int     @default(0) @map("ctd_manageCnt")
+  svrWeek         Int?    @default(0) @map("svr_week")
+  svrStfSelectYN  String  @default("N") @map("svr_stfSelectYN") @db.Char(1)
+  svrCol1         String  @default("") @map("svr_col1") @db.VarChar(20)
+  svrCol2         String  @default("") @map("svr_col2") @db.VarChar(20)
+  svrCol3         String  @default("") @map("svr_col3") @db.VarChar(20)
+  svrCol4         String  @default("") @map("svr_col4") @db.VarChar(20)
+  svrCol5         String  @default("") @map("svr_col5") @db.VarChar(20)
+  svrCol6         String  @default("") @map("svr_col6") @db.VarChar(20)
+  svrCol7         String  @default("") @map("svr_col7") @db.VarChar(20)
+  svrCol8         String  @default("") @map("svr_col8") @db.VarChar(20)
+  svrCol9         String  @default("") @map("svr_col9") @db.VarChar(20)
+  svrCol10        String  @default("") @map("svr_col10") @db.VarChar(20)
+  svrCol11        String  @default("") @map("svr_col11") @db.VarChar(20)
+  svrCol12        String  @default("") @map("svr_col12") @db.VarChar(20)
+  svrCol13        String  @default("") @map("svr_col13") @db.VarChar(20)
+  svrCol14        String  @default("") @map("svr_col14") @db.VarChar(20)
+  svrCol15        String  @default("") @map("svr_col15") @db.VarChar(20)
+  svrCol16        String  @default("") @map("svr_col16") @db.VarChar(20)
+  svrCol17        String  @default("") @map("svr_col17") @db.VarChar(20)
+  svrCol18        String  @default("") @map("svr_col18") @db.VarChar(20)
+  svrCol19        String  @default("") @map("svr_col19") @db.VarChar(20)
+  svrCol20        String  @default("") @map("svr_col20") @db.VarChar(20)
+  svrCol21        String  @default("") @map("svr_col21") @db.VarChar(20)
+  svrCol22        String  @default("") @map("svr_col22") @db.VarChar(20)
+  svrCol23        String? @map("svr_col23") @db.VarChar(20)
+  svrCol24        String? @map("svr_col24") @db.VarChar(20)
+  svrCol25        String? @map("svr_col25") @db.VarChar(20)
+  svrCol26        String? @map("svr_col26") @db.VarChar(20)
+  svrCol27        String? @map("svr_col27") @db.VarChar(20)
+  svrCol28        String? @map("svr_col28") @db.VarChar(20)
+  svrCol29        String? @map("svr_col29") @db.VarChar(20)
+  svrCol30        String? @map("svr_col30") @db.VarChar(20)
+  svrCmt1         String  @default("") @map("svr_cmt1") @db.VarChar(500)
+  svrCmt2         String  @default("") @map("svr_cmt2") @db.VarChar(500)
+  svrCmt3         String  @default("") @map("svr_cmt3") @db.VarChar(500)
+  svrCmt4         String  @default("") @map("svr_cmt4") @db.VarChar(500)
+  svrCmt5         String  @default("") @map("svr_cmt5") @db.VarChar(500)
+  svrCmt6         String  @default("") @map("svr_cmt6") @db.VarChar(1000)
+  svrCmt7         String  @default("") @map("svr_cmt7") @db.VarChar(1000)
+  svrCmt8         String  @default("") @map("svr_cmt8") @db.VarChar(1000)
+  svrCmt9         String  @default("") @map("svr_cmt9") @db.VarChar(1000)
+  svrCmt10        String  @default("") @map("svr_cmt10") @db.VarChar(1000)
+  svrCmt11        String  @default("") @map("svr_cmt11") @db.VarChar(1000)
+  svrCmt12        String  @default("") @map("svr_cmt12") @db.VarChar(1000)
+  svrCmt13        String  @default("") @map("svr_cmt13") @db.VarChar(1000)
+  svrCmt14        String  @default("") @map("svr_cmt14") @db.VarChar(1000)
+  svrCmt15        String  @default("") @map("svr_cmt15") @db.VarChar(1000)
+  svrCmt16        String  @default("") @map("svr_cmt16") @db.VarChar(1000)
+  svrCmt17        String  @default("") @map("svr_cmt17") @db.VarChar(500)
+  svrCmt18        String  @default("") @map("svr_cmt18") @db.VarChar(500)
+  svrCmt19        String  @default("") @map("svr_cmt19") @db.VarChar(500)
+  svrCmt20        String  @default("") @map("svr_cmt20") @db.VarChar(500)
+  svrCmt21        String  @default("") @map("svr_cmt21") @db.VarChar(1000)
+  svrCmt22        String  @default("") @map("svr_cmt22") @db.VarChar(320)
+  svrCmt23        String? @map("svr_cmt23") @db.VarChar(200)
+  svrCmt24        String? @map("svr_cmt24") @db.VarChar(200)
+  svrCmt25        String? @map("svr_cmt25") @db.VarChar(200)
+  svrCmt26        String? @map("svr_cmt26") @db.VarChar(45)
+  svrCmt27        String? @map("svr_cmt27") @db.VarChar(45)
+  svrCmt28        String? @map("svr_cmt28") @db.VarChar(45)
+  svrCmt29        String? @map("svr_cmt29") @db.VarChar(45)
+  svrCmt30        String? @map("svr_cmt30") @db.VarChar(45)
+  svrDevice       String  @map("svr_device") @db.Char(1)
+  totScore        Int?    @default(0) @map("tot_score")
+  tmpScore        Int?    @default(0) @map("tmp_score")
+  nutScore        Int?    @default(0) @map("nut_score")
+  horScore        Int?    @default(0) @map("hor_score")
+  totCnt          Int?    @default(0) @map("tot_cnt")
+  tmpCnt          Int?    @default(0) @map("tmp_cnt")
+  nutCnt          Int?    @default(0) @map("nut_cnt")
+  horCnt          Int?    @default(0) @map("hor_cnt")
+  totRateScore    Int?    @default(0) @map("tot_rate_score")
+  tmpRateScore    Int?    @default(0) @map("tmp_rate_score")
+  nutRateScore    Int?    @default(0) @map("nut_rate_score")
+  horRateScore    Int?    @default(0) @map("hor_rate_score")
+  svrSviId        String? @map("svr_svi_id") @db.VarChar(300)
+  svrRegDate      DateTime @map("svr_regDate")
+  ctrId           Int?    @default(0) @map("ctr_id")
+
+  // Relations
+  j2tSurvey J2tSurvey @relation(fields: [svyId], references: [svyId])
+
+  @@index([svrRegDate], map: "svr_regDate")
+  @@index([svyType], map: "svy_type")
+  @@index([brcId], map: "brc_id")
+  @@index([memId], map: "mem_id")
+  @@index([ctdId], map: "ctd_id")
+  @@index([svyId], map: "svy_id")
+  @@index([svrCmt1], map: "svr_cmt1")
+  @@map("j2t_survey_result")
+}
+
+model J2tFoodDiary {
+  fddId       Int                      @id @default(autoincrement()) @map("fdd_id")
+  memId       String                   @map("mem_id") @db.VarChar(20)
+  ctrId       Int                      @default(0) @map("ctr_id")
+  fddDate     DateTime                 @map("fdd_date") @db.Date
+  fddDeleteYN String                   @default("N") @map("fdd_deleteYN") @db.Char(1)
+  fddRegDate  DateTime                 @default(dbgenerated("CURRENT_TIMESTAMP")) @map("fdd_regDate")
+
+  histories   J2tFoodDiaryHistory[]
+
+  @@index([memId], map: "mem_id")
+  @@index([fddDate], map: "fdd_date")
+  @@index([memId, fddDate], map: "idx_food_diary_mem_date")
+  @@map("j2t_food_diary")
+}
+
+model J2tFoodDiaryHistory {
+  fdhId      Int           @id @default(autoincrement()) @map("fdh_id")
+  fddId      Int           @map("fdd_id")
+  memId      String        @map("mem_id") @db.VarChar(20)
+  fdhType    String        @default("breakfast") @map("fdh_type") @db.VarChar(20)
+  fdhTime    DateTime?     @map("fdh_time") @db.Time
+  fdhTime2   DateTime?     @map("fdh_time2") @db.Time
+  fdhFlag    String?       @map("fdh_flag") @db.VarChar(3)
+  fdhValue   String?       @map("fdh_value") @db.VarChar(1000)
+  fdhUseYN   YesNo         @default(Y) @map("fdh_useYN")
+  fdhDelYN   YesNo         @default(N) @map("fdh_delYN")
+  fdlIds     String?       @map("fdl_ids") @db.VarChar(1000)
+  fdhPortion String?       @map("fdh_portion") @db.VarChar(1000)
+  fdhFile    String?       @map("fdh_file") @db.VarChar(200)
+  fdhRegDate DateTime      @default(now()) @map("fdh_regDate")
+
+  foodDiary  J2tFoodDiary  @relation(fields: [fddId], references: [fddId])
+
+  @@index([fddId], map: "fdd_id")
+  @@index([memId], map: "mem_id")
+  @@index([fdhType], map: "fdh_type")
+  @@map("j2t_food_diary_history")
+}
+
+model J2tPubcode {
+  pubId    Int     @id @default(autoincrement()) @map("pub_id")
+  pubGroup String  @map("pub_group") @db.VarChar(50)
+  pubName  String  @map("pub_name") @db.VarChar(50)
+  pubDesc  String? @map("pub_desc") @db.VarChar(200)
+  pubUseYN String  @default("Y") @map("pub_useYN") @db.Char(1)
+
+  @@index([pubGroup, pubName], map: "idx_pubcode_group_name")
+  @@map("j2t_pubcode")
+}
+
+model J2tAiVersion {
+  idx     Int      @id @default(autoincrement()) @map("idx")
+  version String   @map("version") @db.VarChar(45)
+  ip      String?  @map("ip") @db.VarChar(45)
+  delYn   YesNo    @default(N) @map("del_yn")
+  regDate DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @map("reg_date") @db.DateTime(0)
+
+  @@map("j2t_ai_version")
+}
+
+model J2tInbodyWater {
+  idx            Int      @id @default(autoincrement())
+  inbodySeq      Int      @unique @map("inbody_seq")
+  memId          String   @map("mem_id") @db.VarChar(20)
+  bwWwra         String?  @map("BW_WWRA") @db.VarChar(5)
+  bwWwraMin      String?  @map("BW_WWRA_MIN") @db.VarChar(5)
+  bwWwraMax      String?  @map("BW_WWRA_MAX") @db.VarChar(5)
+  bwWwla         String?  @map("BW_WWLA") @db.VarChar(5)
+  bwWwlaMin      String?  @map("BW_WWLA_MIN") @db.VarChar(5)
+  bwWwlaMax      String?  @map("BW_WWLA_MAX") @db.VarChar(5)
+  bwWwt          String?  @map("BW_WWT") @db.VarChar(5)
+  bwWwtMin       String?  @map("BW_WWT_MIN") @db.VarChar(5)
+  bwWwtMax       String?  @map("BW_WWT_MAX") @db.VarChar(5)
+  bwWwrl         String?  @map("BW_WWRL") @db.VarChar(5)
+  bwWwrlMin      String?  @map("BW_WWRL_MIN") @db.VarChar(5)
+  bwWwrlMax      String?  @map("BW_WWRL_MAX") @db.VarChar(5)
+  bwWwll         String?  @map("BW_WWLL") @db.VarChar(5)
+  bwWwllMin      String?  @map("BW_WWLL_MIN") @db.VarChar(5)
+  bwWwllMax      String?  @map("BW_WWLL_MAX") @db.VarChar(5)
+  iwIcwra        String?  @map("IW_ICWRA") @db.VarChar(5)
+  iwIicwraMin    String?  @map("IW_IICWRA_MIN") @db.VarChar(5)
+  iwIicwraMax    String?  @map("IW_IICWRA_MAX") @db.VarChar(5)
+  iwIcwla        String?  @map("IW_ICWLA") @db.VarChar(5)
+  iwIicwlaMin    String?  @map("IW_IICWLA_MIN") @db.VarChar(5)
+  iwIicwlaMax    String?  @map("IW_IICWLA_MAX") @db.VarChar(5)
+  iwIcwtr        String?  @map("IW_ICWTR") @db.VarChar(5)
+  iwIicwtrMin    String?  @map("IW_IICWTR_MIN") @db.VarChar(5)
+  iwIicwtrMax    String?  @map("IW_IICWTR_MAX") @db.VarChar(5)
+  iwIcwrl        String?  @map("IW_ICWRL") @db.VarChar(5)
+  iwIicwrlMin    String?  @map("IW_IICWRL_MIN") @db.VarChar(5)
+  iwIicwrlMax    String?  @map("IW_IICWRL_MAX") @db.VarChar(5)
+  iwIcwll        String?  @map("IW_ICWLL") @db.VarChar(5)
+  iwIicwllMin    String?  @map("IW_IICWLL_MIN") @db.VarChar(5)
+  iwIicwllMax    String?  @map("IW_IICWLL_MAX") @db.VarChar(5)
+  ewEcwra        String?  @map("EW_ECWRA") @db.VarChar(5)
+  ewIecwraMin    String?  @map("EW_IECWRA_MIN") @db.VarChar(5)
+  ewIecwraMax    String?  @map("EW_IECWRA_MAX") @db.VarChar(5)
+  ewEcwla        String?  @map("EW_ECWLA") @db.VarChar(5)
+  ewIecwlaMin    String?  @map("EW_IECWLA_MIN") @db.VarChar(5)
+  ewEdNeck       String?  @map("EW_ED_NECK") @db.VarChar(5)
+  ewEcwtr        String?  @map("EW_ECWTR") @db.VarChar(5)
+  ewIecwtrMin    String?  @map("EW_IECWTR_MIN") @db.VarChar(5)
+  ewIecwtrMax    String?  @map("EW_IECWTR_MAX") @db.VarChar(5)
+  ewEcwrl        String?  @map("EW_ECWRL") @db.VarChar(5)
+  ewIecwrlMin    String?  @map("EW_IECWRL_MIN") @db.VarChar(5)
+  ewIecwrlMax    String?  @map("EW_IECWRL_MAX") @db.VarChar(5)
+  ewEcwll        String?  @map("EW_ECWLL") @db.VarChar(5)
+  ewIecwllMin    String?  @map("EW_IECWLL_MIN") @db.VarChar(5)
+  ewIecwllMax    String?  @map("EW_IECWLL_MAX") @db.VarChar(5)
+  inRegdate      DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @map("in_regdate")
+
+  inbodyInfo     J2tInbodyInfo @relation(fields: [inbodySeq], references: [inbodySeq])
+
+  @@index([inbodySeq], map: "x01_j2t_inbody_water")
+  @@map("j2t_inbody_water")
+}
+
+model J2tInbodyBody {
+  inbodySeq      Int      @id @map("inbody_seq")
+  memId          String   @map("mem_id") @db.VarChar(20)
+  edNeck         String?  @map("ED_NECK") @db.VarChar(10)
+  edIneck        String?  @map("ED_INECK") @db.VarChar(10)
+  edDneck        String?  @map("ED_DNECK") @db.VarChar(10)
+  edChest        String?  @map("ED_CHEST") @db.VarChar(10)
+  edIchest       String?  @map("ED_ICHEST") @db.VarChar(10)
+  edDchest       String?  @map("ED_DCHEST") @db.VarChar(10)
+  edAbd          String?  @map("ED_ABD") @db.VarChar(10)
+  edIabd         String?  @map("ED_IABD") @db.VarChar(10)
+  edDabd         String?  @map("ED_DABD") @db.VarChar(10)
+  edHip          String?  @map("ED_HIP") @db.VarChar(10)
+  edIhip         String?  @map("ED_IHIP") @db.VarChar(10)
+  edDhip         String?  @map("ED_DHIP") @db.VarChar(10)
+  edAcr          String?  @map("ED_ACR") @db.VarChar(10)
+  edIacr         String?  @map("ED_IACR") @db.VarChar(10)
+  edDacr         String?  @map("ED_DACR") @db.VarChar(10)
+  edAcl          String?  @map("ED_ACL") @db.VarChar(10)
+  edIacl         String?  @map("ED_IACL") @db.VarChar(10)
+  edDacl         String?  @map("ED_DACL") @db.VarChar(10)
+  edThighl       String?  @map("ED_THIGHL") @db.VarChar(10)
+  edIthighl      String?  @map("ED_ITHIGHL") @db.VarChar(10)
+  edDthighl      String?  @map("ED_DTHIGHL") @db.VarChar(10)
+  edThighr       String?  @map("ED_THIGHR") @db.VarChar(10)
+  edIthighr      String?  @map("ED_ITHIGHR") @db.VarChar(10)
+  edDthighr      String?  @map("ED_DTHIGHR") @db.VarChar(10)
+  inRegdate      DateTime? @default(dbgenerated("CURRENT_TIMESTAMP")) @map("in_regdate") @db.DateTime(0)
+
+  @@index([memId], map: "mem_id")
+  @@map("j2t_inbody_body")
+}
+
+model J2tMemberManage {
+  memId                String              @id @map("mem_id") @db.VarChar(20)
+  memIdx               Int?                @map("mem_idx")
+  cusId                Int?                @map("cus_id")
+  cssId                Int?                @map("css_id")
+  memStipulationYN     MemStipulationYn?   @default(N) @map("mem_stipulationYN")
+  memMypageYN          MemMypageYn?        @default(Y) @map("mem_mypageYN")
+  memRfid              String?             @map("mem_rfid") @db.VarChar(20)
+  memClass             String              @default("B") @map("mem_class") @db.Char(1)
+  memClass2020         String?             @map("mem_class_2020") @db.VarChar(2)
+  memClassDate         DateTime?           @map("mem_classDate") @db.DateTime(0)
+  memClassResult       String              @default("B") @map("mem_classResult") @db.VarChar(2)
+  memCertifyDate       DateTime?           @map("mem_certifyDate") @db.DateTime(0)
+  memSmsCareYN         MemSmsCareYn        @default(N) @map("mem_smsCareYN")
+  memSmsCareDate       DateTime?           @map("mem_smsCareDate") @db.Date
+  memFormYN            MemFormYn           @default(N) @map("mem_formYN")
+  memFormDate          DateTime?           @map("mem_formDate") @db.DateTime(0)
+  memMeal              String?             @map("mem_meal") @db.VarChar(50)
+  memMealtime          String?             @map("mem_mealtime") @db.VarChar(50)
+  memSleeptime         String?             @map("mem_sleeptime") @db.VarChar(50)
+  memActivity          String?             @map("mem_activity") @db.VarChar(50)
+  memActivity2         String?             @map("mem_activity2") @db.VarChar(50)
+  memAppraisalYN       MemAppraisalYn      @default(Y) @map("mem_appraisalYN")
+  memAppraisalAddYN    MemAppraisalAddYn   @default(Y) @map("mem_appraisalAddYN")
+  memManageRegDate     DateTime?           @map("mem_manageRegDate") @db.DateTime(0)
+  memMngUdtDate        DateTime?           @map("mem_mngUdtDate") @db.DateTime(0)
+  memSleepStartTime    String?             @map("mem_sleep_startTime") @db.VarChar(5)
+  memSleepEndTime      String?             @map("mem_sleep_endTime") @db.VarChar(5)
+  memBreakfastFood     String?             @default("N") @map("mem_breakfast_food") @db.VarChar(10)
+  memBreakfastQty      String?             @map("mem_breakfast_qty") @db.VarChar(10)
+  memBreakfastTime     String?             @map("mem_breakfast_time") @db.VarChar(5)
+  memLunchFood         String?             @default("N") @map("mem_lunch_food") @db.VarChar(10)
+  memLunchQty          String?             @map("mem_lunch_qty") @db.VarChar(10)
+  memLunchTime         String?             @map("mem_lunch_time") @db.VarChar(5)
+  memDinnerFood        String?             @default("N") @map("mem_dinner_food") @db.VarChar(10)
+  memDinnerQty         String?             @map("mem_dinner_qty") @db.VarChar(10)
+  memDinnerTime        String?             @map("mem_dinner_time") @db.VarChar(5)
+  memMealCount         Int?                @default(0) @map("mem_meal_count") @db.TinyInt
+  memSleepTotalTime    Int?                @default(0) @map("mem_sleep_totalTime") @db.TinyInt
+  memSleepRegularYN    String?             @default("N") @map("mem_sleep_regularYN") @db.Char(1)
+  memInsomniaYN        String?             @default("N") @map("mem_insomniaYN") @db.Char(1)
+  memAllergieYN        String?             @default("N") @map("mem_allergieYN") @db.Char(1)
+  memSmokingYN         String?             @default("N") @map("mem_smokingYN") @db.Char(1)
+  memSmokingQty        String?             @default("0") @map("mem_smoking_qty") @db.VarChar(10)
+  memDrinkingYN        String?             @default("N") @map("mem_drinkingYN") @db.Char(1)
+  memDrinkingCycle     Int?                @default(0) @map("mem_drinking_cycle") @db.TinyInt
+  memDrinkingQty       String?             @default("0") @map("mem_drinking_qty") @db.VarChar(128)
+  memEatingRegularYN   String?             @default("Y") @map("mem_eating_regularYN") @db.Char(1)
+  memCoffeeYN          String?             @default("N") @map("mem_coffeeYN") @db.Char(1)
+  memCoffeeDrinkType   String?             @map("mem_coffee_drinkType") @db.VarChar(5)
+  memCoffeeQty         String?             @map("mem_coffee_qty") @db.VarChar(10)
+  memSnackYN           String?             @default("N") @map("mem_snackYN") @db.Char(1)
+  memFlourFoodYN       String?             @default("N") @map("mem_flour_foodYN") @db.Char(1)
+  memFlourFoodQty      String?             @map("mem_flour_food_qty") @db.VarChar(10)
+  memSnackQty          String?             @map("mem_snack_qty") @db.VarChar(10)
+  memNightSnackYN      String?             @default("N") @map("mem_night_snackYN") @db.Char(1)
+  memNightSnackTime    String?             @map("mem_night_snackTIme") @db.VarChar(4)
+  memAllergieMemo      String?             @map("mem_allergie_memo") @db.VarChar(200)
+  memNightSnackQty     String?             @map("mem_night_snack_qty") @db.VarChar(10)
+  memPrestige          MemPrestigeYn?      @default(N) @map("mem_prestige")
+  memSurvivalYN        String?             @default("N") @map("mem_survivalYN") @db.Char(1)
+  memShiftYn           String?             @map("mem_shift_yn") @db.VarChar(1)
+  writePosition        String?             @map("write_position") @db.VarChar(32)
+  mngRegDate           DateTime?           @map("mng_regDate") @db.DateTime(0)
+
+  @@index([memId], map: "mem_id")
+  @@index([memId, mngRegDate], map: "mng_regDate")
+  @@map("j2t_member_manage")
+}
+
+
+enum MemPrestigeYn {
+  Y
+  N
+
+  @@map("j2t_member_manage_mem_prestige")
+}
+
+enum MemStipulationYn {
+  Y
+  N
+
+  @@map("j2t_member_manage_mem_stipulationYN")
+}
+
+enum MemMypageYn {
+  Y
+  N
+
+  @@map("j2t_member_manage_mem_mypageYN")
+}
+
+enum MemSmsCareYn {
+  Y
+  N
+
+  @@map("j2t_member_manage_mem_smsCareYN")
+}
+
+enum MemFormYn {
+  Y
+  N
+
+  @@map("j2t_member_manage_mem_formYN")
+}
+
+enum MemAppraisalYn {
+  Y
+  N
+
+  @@map("j2t_member_manage_mem_appraisalYN")
+}
+
+enum MemAppraisalAddYn {
+  Y
+  N
+
+  @@map("j2t_member_manage_mem_appraisalAddYN")
+}
+
+
+model AiV3PlayerSetting {
+  idx              Int          @id @default(autoincrement()) @map("idx") @db.UnsignedInt
+  memId            String       @unique @map("mem_id") @db.VarChar(20)
+  brightness       Int          @default(50) @map("brightness") @db.Int
+  volume           Int          @default(50) @map("volume") @db.Int
+  playSpeed        Float        @default(1.0) @map("play_speed") @db.Float
+  subtitleMode     SubtitleMode @default(MEDIUM) @map("subtitle_mode")
+  language         String       @default("ko-KR") @map("language") @db.VarChar(10)
+  voicePersonality String       @default("ko-KR-Wavenet-A") @map("voice_personality") @db.VarChar(50)
+  createdAt        DateTime     @default(now()) @map("created_at") @db.DateTime(0)
+  updatedAt        DateTime     @default(now()) @updatedAt @map("updated_at") @db.DateTime(0)
+
+  @@index([memId])
+  @@map("ai_v3_player_setting")
+}
+
+enum SubtitleMode {
+  NONE
+  SMALL
+  MEDIUM
+  LARGE
+}
+
+enum Gender {
+  M
+  F
+}
+
+model AiV3TtsModel {
+  voicePersonality String @id @map("voice_personality") @db.VarChar(50)
+  voiceName        String @map("voice_name") @db.VarChar(50)
+  gender           Gender @map("gender")
+  language         String @map("language") @db.VarChar(10)
+  seq              Int    @map("seq") @default(0)
+
+  @@map("ai_v3_tts_model")
+}
+
+model J3tCouponPublishUse {
+  cpuId        BigInt   @id @default(autoincrement()) @map("cpu_id")
+  cppId        BigInt   @map("cpp_id")
+  memIdx       Int?     @map("mem_idx")
+  memId        String?  @map("mem_id") @db.VarChar(20)
+  cusId        Int?     @map("cus_id")
+  cpuDelYn     YesNo    @default(N) @map("cpu_delYN")
+  cpuRegDate   DateTime @default(now()) @map("cpu_regDate")
+
+  // Relations
+  j3tCouponPublish J3tCouponPublish @relation(fields: [cppId], references: [cppId])
+
+  @@index([cppId], map: "j3t_coupon_publish_use_cpp_id_IDX")
+  @@map("j3t_coupon_publish_use")
+}
+
+model J3tCouponPublish {
+  cppId                BigInt    @id @default(autoincrement()) @map("cpp_id")
+  cpmId                BigInt    @map("cpm_id")
+  memId                String?   @map("mem_id") @db.VarChar(20)
+  cppDelYn             YesNo     @default(N) @map("cpp_delYN")
+  cppRegDate           DateTime  @default(now()) @map("cpp_regDate")
+
+  // Relations
+  j3tCouponMaster      J3tCouponMaster @relation(fields: [cpmId], references: [cpmId])
+  j3tCouponPublishUse  J3tCouponPublishUse[]
+
+  @@index([memId], map: "j3t_coupon_publish_IDX001")
+  @@map("j3t_coupon_publish")
+}
+
+model J3tCouponMaster {
+  cpmId        BigInt   @id @default(autoincrement()) @map("cpm_id")
+  cpmName      String   @default("") @map("cpm_name") @db.VarChar(50)
+  cpmBnfType   String   @default("CBT01") @map("cpm_bnf_type") @db.VarChar(20)
+  cpmDelYn     YesNo    @default(N) @map("cpm_delYN")
+  cpmRegDate   DateTime @default(now()) @map("cpm_regDate")
+
+  // Relations
+  j3tCouponPublish J3tCouponPublish[]
+
+  @@map("j3t_coupon_master")
+}
+
+model J3tAiLog {
+  alIdx      Int      @id @default(autoincrement()) @map("al_idx")
+  alMemId    String   @db.VarChar(20) @map("al_mem_id")
+  alStfId    String   @db.VarChar(20) @map("al_stf_id")
+  alRsvId    Int      @map("al_rsv_id")
+  alCtdId    Int      @map("al_ctd_id")
+  alBrcId    String   @db.VarChar(10) @map("al_brc_id")
+  alAsIdx    Int      @default(0) @map("al_as_idx")
+  alAcIdx    Int      @default(0) @map("al_ac_idx")
+  alChapter  Int      @default(0) @map("al_chapter")
+  alTotal    Int      @default(0) @map("al_total")
+  alPage     Int      @default(0) @map("al_page")
+  alVideo    YesNo    @default(N) @map("al_video")
+  alDate     DateTime @db.Date @map("al_date")
+  alEdtDate  DateTime @db.DateTime @map("al_edt_date")
+  alRegDate  DateTime @db.DateTime @map("al_reg_date")
+
+  @@index([alMemId, alCtdId, alBrcId], map: "idx_al_mem_id_al_ctd_id_al_brc_id")
+  @@index([alMemId, alRsvId, alChapter], map: "idx_al_mem_id_al_rsv_id_al_chapter")
+  @@map("j3t_ai_log")
+}
+
+model J2tSmsLog {
+  smsId        BigInt   @id @default(autoincrement()) @map("sms_id")
+  memId        String?  @map("mem_id") @db.VarChar(20)
+  brcId        String?  @map("brc_id") @db.VarChar(10)
+  smsNoEnc     String   @map("sms_no_enc") @db.VarChar(128)
+  smsCallNoEnc String   @map("sms_callNo_enc") @db.VarChar(128)
+  smsType      String?  @map("sms_type") @db.VarChar(10)
+  smsSender    String?  @map("sms_sender") @db.VarChar(50)
+  smsDesc      String   @map("sms_desc") @db.Text
+  smsMms       String?  @map("sms_mms") @db.VarChar(10)
+  smsSendDate  DateTime @map("sms_sendDate") @db.DateTime(0)
+  smsRegDate   DateTime @map("sms_regDate") @db.DateTime(0)
+
+  @@index([brcId], map: "idx_j2t_sms_log_brc_id")
+  @@index([memId], map: "idx_j2t_sms_log_mem_id")
+  @@index([smsNoEnc], map: "idx_j2t_sms_log_sms_no_enc")
+  @@index([smsType], map: "idx_j2t_sms_log_sms_type")
+  @@index([smsSendDate], map: "idx_j2t_sms_log_sms_send_date")
+  @@map("j2t_sms_log")
+}
+
+model J2tSmsStat {
+  smsDate     DateTime @map("sms_date") @db.Date
+  brcId       String   @map("brc_id") @db.VarChar(10)
+  smsCount    Int      @default(0) @map("sms_count")
+  smsMmsCount Int      @default(0) @map("sms_mmsCount")
+
+  @@id([smsDate, brcId])
+  @@index([brcId], map: "idx_j2t_sms_stat_brc_id")
+  @@index([smsDate], map: "idx_j2t_sms_stat_sms_date")
+  @@map("j2t_sms_stat")
+}
+
+enum PushPlatform {
+  android
+  ios
+}
+
+model FcmToken {
+  id            Int      @id @default(autoincrement())
+  targetType    String   @default("member") @map("target_type") @db.VarChar(10)
+  targetId      String   @map("target_id") @db.VarChar(100)
+  token         String   @db.VarChar(255)
+  platform      String   @db.VarChar(64)
+  device        String?  @db.VarChar(100)
+  deviceId      String?  @map("device_id") @db.VarChar(100)
+  osVersion     String?  @map("os_version") @db.VarChar(50)
+  lastAppLaunch DateTime @default(now()) @map("last_app_launch")
+  isActive      Boolean  @default(true) @map("is_active")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@unique([targetType, targetId, platform], map: "fcm_tokens_target_type_target_id_platform_key")
+  @@index([isActive, targetType, targetId], map: "fcm_tokens_is_active_target_type_target_id_idx")
+  @@index([isActive, deviceId], map: "fcm_tokens_is_active_device_id_idx")
+  @@map("fcm_tokens")
+}
+
+model ScheduledMessage {
+  id          Int          @id @default(autoincrement())
+  memId       String       @map("mem_id") @db.VarChar(20)
+  token       String       @db.VarChar(255)
+  platform    PushPlatform
+  title       String       @db.VarChar(255)
+  body        String       @db.Text
+  scheduledAt DateTime     @map("scheduled_at")
+  status      String       @default("pending") @db.VarChar(20) // 'pending' | 'completed'
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+
+  @@index([status, scheduledAt])
+  @@index([scheduledAt, platform])
+  @@index([memId, createdAt])
+  @@index([token])
+  @@map("scheduled_messages")
+}
+
+model PushHistory {
+  id           Int          @id @default(autoincrement())
+  memId        String       @map("mem_id") @db.VarChar(20)
+  title        String       @db.VarChar(255)
+  body         String       @db.Text
+  platform     PushPlatform
+  token        String       @db.VarChar(255)
+  status       String       @db.VarChar(10) // 'success' | 'failed'
+  errorMessage String?      @map("error_message") @db.Text
+  response     Json?        // FCM/APNS response
+  sentAt       DateTime     @default(now()) @map("sent_at")
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+
+  @@index([memId, sentAt])
+  @@index([status, sentAt])
+  @@index([memId, status, platform])
+  @@index([sentAt, platform])
+  @@index([createdAt]) // For auto cleanup
+  @@map("push_histories")
+}
+
+model J3tCashMaster {
+  cashIdx          Int       @id @default(autoincrement()) @map("cash_idx")
+  memId            String    @map("mem_id") @db.VarChar(20)
+  cashIssueAmt     Int       @default(0) @map("cash_issue_amt")
+  cashRemainAmt    Int       @default(0) @map("cash_remain_amt")
+  issueCancelFlag  YesNo     @default(N) @map("issue_cancel_flag")
+  expireTerm       DateTime? @map("expire_term") @db.Date
+  cashRegDate      DateTime  @default(dbgenerated("CURRENT_TIMESTAMP")) @map("cash_reg_date") @db.DateTime(0)
+  @@index([memId], map: "idx_cash_mem_id")
+  @@index([memId, issueCancelFlag, expireTerm], map: "idx_cash_mem_remain")
+  @@map("j3t_cash_master")
+}
+
+model J2tDnaMember {
+  dtIdx                 Int       @id @default(autoincrement()) @map("dt_idx")
+  drIdx                 Int?      @map("dr_idx")
+  labRegNo              Int?      @map("LabRegNo")
+  memId                 String    @map("mem_id") @db.VarChar(20)
+  ctrId                 Int?      @map("ctr_id")
+  prgId                 String?   @map("prg_id") @db.VarChar(10)
+  memEmail              String    @map("mem_email") @db.VarChar(256)
+  dtMemCheckEmail       String?   @map("dt_mem_check_email") @db.VarChar(256)
+  dtRegDate             DateTime  @default(dbgenerated("CURRENT_TIMESTAMP")) @map("dt_regDate") @db.DateTime(0)
+  dtVersion             String?   @map("dt_version") @db.VarChar(10)
+  dtGetSampleDate       DateTime? @map("dt_get_sampleDate")
+  dtGubun               String    @map("dt_gubun") @db.VarChar(4)
+  dtJAgreeYN            YesNo     @default(N) @map("dt_j_agreeYN")
+  dtLabAgreeYN          YesNo     @default(N) @map("dt_lab_agreeYN")
+  dtSendCompleteYN      String?   @default("P") @map("dt_send_completeYN") @db.VarChar(4)
+  dtSendCompleteDate    DateTime? @map("dt_send_completeDate")
+  dtStateCode           String    @default("T") @map("dt_stateCode") @db.VarChar(4)
+  dtEmailSuccessYN      YesNo?    @map("dt_email_successYN")
+  dtBarcodeNumber       String?   @map("dt_barcode_number") @db.VarChar(50)
+  dtTrackingNumber      String?   @map("dt_tracking_number") @db.VarChar(50)
+  dtResultPdfFile       String?   @map("dt_result_pdfFile") @db.VarChar(200)
+  dtResultPdfFile2      String?   @map("dt_result_pdfFile2") @db.VarChar(50)
+  dtStdDate             DateTime? @map("dt_stdDate") @db.Date
+  dtUpdateCount         Int       @default(0) @map("dt_update_count")
+  dtUpdateLastStfId     String?   @map("dt_update_last_stfId") @db.VarChar(20)
+  dtUpdateLastDate      DateTime? @map("dt_update_last_date")
+  dtUpdateLastReason    String?   @map("dt_update_last_reason") @db.VarChar(4)
+  dtProvider            String?   @map("dt_provider") @db.VarChar(2)
+
+  dnaResults J2tDnaResult[]
+
+  @@index([ctrId, memId], map: "idx_j2t_DNA_member_ctrid")
+  @@index([ctrId], map: "j2t_DNA_member_idx01")
+  @@index([dtProvider], map: "idx_jt2_DNA_member_dt_provider")
+  @@index([dtBarcodeNumber], map: "idx_dt_barcode_number")
+  @@map("j2t_DNA_member")
+}
+
+model J2tDnaResult {
+  drIdx         Int      @id @default(autoincrement()) @map("dr_idx")
+  dtIdx         Int      @map("dt_idx")
+  testCode      Int      @map("test_code")
+  testName      String   @map("test_name") @db.VarChar(50)
+  testSubCode   Int      @map("test_sub_code")
+  testSubName   String   @map("test_sub_name") @db.VarChar(50)
+  testResultEnc String   @default("") @map("test_result_enc") @db.VarChar(50)
+  regDate       DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @map("reg_date") @db.DateTime(0)
+
+  dnaMember J2tDnaMember @relation(fields: [dtIdx], references: [dtIdx])
+
+  @@unique([dtIdx, testSubCode])
+  @@map("j2t_DNA_result")
+}
+
+// AI V3 테이블들 (컨텐츠 관련 테이블)
+model AiV3Cate {
+  acIdx        Int      @id @default(autoincrement()) @map("ac_idx")
+  acName       String   @db.VarChar(45) @map("ac_name")
+  acSort       Int      @default(0) @map("ac_sort")
+  acSex        String   @default("W") @db.Char(2) @map("ac_sex")
+  acDna        String   @default("N") @db.Char(2) @map("ac_dna")
+  acUse        String   @default("Y") @db.Char(2) @map("ac_use")
+  acLastAsIdx  Int      @map("ac_last_as_idx")
+  acEdtDate    DateTime @db.DateTime(0) @map("ac_edt_date")
+  acRegDate    DateTime @db.DateTime(0) @map("ac_reg_date")
+
+  consultings  AiV3Consulting[]
+  videos       AiV3Video[]
+
+  @@map("ai_v3_cate")
+}
+
+model AiV3Consulting {
+  acstIdx         Int      @id @default(autoincrement()) @map("acst_idx")
+  acstCommon      String   @db.VarChar(255) @map("acst_common")
+  acstTitle       String?  @db.VarChar(255) @map("acst_title")
+  acstAcmIdx      Int      @map("acst_acm_idx")
+  acstAcIdx       Int      @map("acst_ac_idx")
+  acstSort        Int      @map("acst_sort")
+  acstSex         String   @db.VarChar(10) @map("acst_sex")
+  acstBody        String   @db.Text @map("acst_body")
+  acstSkin        String   @db.VarChar(255) @map("acst_skin")
+  acstLabel       String?  @db.VarChar(255) @map("acst_label")
+  acstUse         String   @db.VarChar(10) @map("acst_use")
+  acstMemo        String?  @db.Text @map("acst_memo")
+  acstDataStatus  String   @default("none") @db.VarChar(20) @map("acst_data_status")
+  acstLastAsIdx   Int      @map("acst_last_as_idx")
+  acstEdtDate     DateTime @db.DateTime @map("acst_edt_date")
+  acstRegDate     DateTime @db.DateTime @map("acst_reg_date")
+
+  category        AiV3Cate @relation(fields: [acstAcIdx], references: [acIdx])
+
+  @@map("ai_v3_consulting")
+}
+
+model AiV3Video {
+  avIdx        Int      @id @default(autoincrement()) @map("av_idx")
+  avAcIdx      Int      @map("av_ac_idx")
+  avInfo       String   @db.VarChar(250) @map("av_info")
+  avThum       String   @db.VarChar(250) @map("av_thum")
+  avPath       String   @db.VarChar(250) @map("av_path")
+  avSex        String   @default("W") @db.Char(2) @map("av_sex")
+  avUse        String   @default("Y") @db.Char(2) @map("av_use")
+  avLastAsIdx  Int      @map("av_last_as_idx")
+  avEdtDate    DateTime @db.DateTime(0) @map("av_edt_date")
+  avRegDate    DateTime @db.DateTime(0) @map("av_reg_date")
+
+  category        AiV3Cate @relation(fields: [avAcIdx], references: [acIdx])
+
+  @@map("ai_v3_video")
+}
+
+model AiV3Content {
+  actIdx      Int      @id @default(autoincrement()) @map("act_idx")
+  actAcstIdx  Int      @map("act_acst_idx")
+  actType     String   @db.VarChar(10) @map("act_type")
+  actKeyword  String   @db.VarChar(150) @map("act_keyword")
+  actTitle    String   @db.VarChar(150) @map("act_title")
+  actInfo     String   @db.VarChar(250) @map("act_info")
+  actContent  String   @db.Text @map("act_content")
+  actSubInfo  String   @db.VarChar(150) @map("act_sub_info")
+  actEdtDate  DateTime @db.DateTime(0) @map("act_edt_date")
+  actRegDate  DateTime @db.DateTime(0) @map("act_reg_date")
+
+  @@map("ai_v3_content")
+}
+
+model AiV3Ment {
+  amIdx      Int    @id @default(autoincrement()) @map("am_idx")
+  amAcstIdx  Int    @map("am_acst_idx")
+  amType     String @db.VarChar(10) @map("am_type")
+  amSort     Int    @map("am_sort")
+  amMent     String @db.Text @map("am_ment")
+  amEdtDate  DateTime @db.DateTime(0) @map("am_edt_date") 
+  amRegDate  DateTime @db.DateTime(0) @map("am_reg_date")
+
+  @@map("ai_v3_ment")
+}
+
+model AiV3Version {
+  idx     Int      @id @default(autoincrement()) @map("idx")
+  version String   @map("version") @db.VarChar(45)
+  ip      String?  @map("ip") @db.VarChar(45)
+  delYn   YesNo    @default(N) @map("del_yn")
+  regDate DateTime @default(dbgenerated("CURRENT_TIMESTAMP")) @map("reg_date") @db.DateTime(0)
+
+  @@map("ai_v3_version")
+}
+
+model J2tMemberCodegroup {
+  mcgId              Int       @id @default(autoincrement()) @map("mcg_id")
+  memId              String?   @map("mem_id") @db.VarChar(20)
+  memIdx             Int?      @map("mem_idx")
+  cusId              Int?      @map("cus_id")
+  cssId              Int?      @map("css_id")
+  mcgGroup           String?   @map("mcg_group") @db.VarChar(255)
+  mcgName            String?   @map("mcg_name") @db.VarChar(255)
+  mcgSeq             Int?      @default(0) @map("mcg_seq")
+  mcgExp1            String?   @map("mcg_exp1") @db.VarChar(255)
+  mcgExp2            String?   @map("mcg_exp2") @db.VarChar(255)
+  mcgRelationIdx     Int?      @default(0) @map("mcg_relation_idx")
+  mcgRelationTb      String?   @map("mcg_relation_tb") @db.VarChar(255)
+  mcgRegDate         DateTime? @default(dbgenerated("CURRENT_TIMESTAMP")) @map("mcg_regDate") @db.DateTime(0)
+  mcgDepth           Int?      @default(1) @map("mcg_depth") @db.TinyInt
+  mcgDepthRelationId String?   @map("mcg_depth_relation_id") @db.VarChar(255)
+
+  @@index([memId, mcgGroup, mcgName, mcgSeq], map: "index_memid")
+  @@map("j2t_member_codegroup")
+}
+
+model J2tMemberCounsel {
+  memId              String    @id @map("mem_id") @db.VarChar(20)
+  memIdx             Int?      @map("mem_idx")
+  cusId              Int?      @map("cus_id")
+  cssId              Int?      @map("css_id")
+  dietWorryCd        String?   @map("diet_worry_cd") @db.VarChar(255)
+  dietProgressYn     String?   @default("N") @map("diet_progressYN") @db.Char(1)
+  skinTroubleYn      String?   @default("N") @map("skin_troubleYN") @db.Char(1)
+  memStartSleep      String?   @map("mem_startSleep") @db.VarChar(255)
+  memEndSleep        String?   @map("mem_endSleep") @db.VarChar(255)
+  memBirthEtc        String?   @map("mem_birthEtc") @db.VarChar(255)
+  memDrug            String?   @map("mem_drug") @db.VarChar(255)
+  memExercise        String?   @map("mem_exercise") @db.VarChar(255)
+  memExerciseTime    Int?      @default(0) @map("mem_exerciseTime")
+  memEatingHabits    String?   @map("mem_eatingHabits") @db.VarChar(255)
+  memEatingHabitsEtc String?   @map("mem_eatingHabitsEtc") @db.VarChar(255)
+  memMenstrual       String?   @map("mem_menstrual") @db.VarChar(255)
+  memMenstrualMemo   String?   @map("mem_menstrualMemo") @db.VarChar(255)
+  memDiet            String?   @map("mem_diet") @db.VarChar(255)
+  memDietEtc         String?   @map("mem_dietEtc") @db.VarChar(255)
+  memHealth          String?   @map("mem_health") @db.VarChar(255)
+  memHealthEtc       String?   @map("mem_healthEtc") @db.VarChar(255)
+  memRice            String?   @map("mem_rice") @db.VarChar(255)
+  memFoodFlour       String?   @map("mem_foodFlour") @db.VarChar(255)
+  memIllness         String?   @map("mem_illness") @db.VarChar(255)
+  memWave            String?   @map("mem_wave") @db.Char(1)
+  memGainWeight      String?   @map("mem_gainWeight") @db.VarChar(255)
+  memWeightReduction String?   @map("mem_weightReduction") @db.VarChar(255)
+  memDietReasonType  String?   @map("mem_dietReasonType") @db.VarChar(255)
+  memDietReason      String?   @map("mem_dietReason") @db.Text
+  memDietKind1       String?   @map("mem_dietKind1") @db.VarChar(255)
+  memDietKind2       String?   @map("mem_dietKind2") @db.VarChar(255)
+  memDietKind3       String?   @map("mem_dietKind3") @db.VarChar(255)
+  memDietKind4       String?   @map("mem_dietKind4") @db.VarChar(255)
+  memDietKind5       String?   @map("mem_dietKind5") @db.VarChar(255)
+  memDietKind6       String?   @map("mem_dietKind6") @db.VarChar(255)
+  memDietKind7       String?   @map("mem_dietKind7") @db.VarChar(255)
+  memDietKind8       String?   @map("mem_dietKind8") @db.VarChar(255)
+  memDietKind9       String?   @map("mem_dietKind9") @db.VarChar(255)
+  memDietKind10      String?   @map("mem_dietKind10") @db.VarChar(255)
+  memEtc             String?   @map("mem_etc") @db.Text
+  memMaxWeightEtc    String?   @map("mem_maxWeightEtc") @db.VarChar(255)
+  memMinWeightEtc    String?   @map("mem_minWeightEtc") @db.VarChar(255)
+  memNowWeightEtc    String?   @map("mem_nowWeightEtc") @db.VarChar(255)
+  memAvgWeightEtc    String?   @map("mem_avgWeightEtc") @db.VarChar(255)
+  memMemo            String?   @map("mem_memo") @db.VarChar(255)
+  memMeal            String?   @map("mem_meal") @db.VarChar(255)
+  memSnack           String?   @map("mem_snack") @db.VarChar(255)
+  memStfId           String?   @map("mem_stf_id") @db.VarChar(20)
+  memUdtDate         DateTime? @map("mem_udtDate") @db.DateTime(0)
+  memDiseaseYn       String?   @default("N") @map("mem_diseaseYN") @db.Char(1)
+  memDiseaseYear     String?   @map("mem_diseaseYear") @db.VarChar(255)
+  memDiseaseWeight   String?   @map("mem_diseaseWeight") @db.VarChar(255)
+  memDiseaseEtc      String?   @map("mem_diseaseEtc") @db.VarChar(255)
+  memMediYn          String?   @default("N") @map("mem_mediYN") @db.Char(1)
+  memMediQty         String?   @map("mem_medi_qty") @db.VarChar(255)
+  memMediName        String?   @map("mem_mediName") @db.VarChar(255)
+  memDietStressEtc   String?   @map("mem_dietStress_etc") @db.VarChar(255)
+  memJchoiceBrcId    String?   @map("mem_jchoice_brc_id") @db.VarChar(10)
+  memJchoiceFriend   String?   @map("mem_jchoice_friend") @db.VarChar(255)
+  memSuccessEtc      String?   @map("mem_success_etc") @db.VarChar(255)
+  memCancerRecoverYn String?   @default("N") @map("mem_cancerRecoverYN") @db.Char(1)
+  memTotExerciseTime String?   @map("mem_tot_exerciseTime") @db.VarChar(255)
+  memDocAdvice       String?   @map("mem_docAdvice") @db.VarChar(255)
+
+  @@map("j2t_member_counsel")
+}
+
+model J2tContractPayment {
+  ctpId             Int       @id @default(autoincrement()) @map("ctp_id")
+  ctrId             Int       @map("ctr_id")
+  brcId             String    @map("brc_id") @db.VarChar(10)
+  memId             String    @map("mem_id") @db.VarChar(20)
+  ctpPayDate        DateTime  @map("ctp_payDate") @db.Date
+  ctpPrice          Int       @map("ctp_price")
+  cashPrice         Int?      @default(0) @map("cash_price")
+  cashUseSeq        Int?      @map("cash_use_seq")
+  couponPrice       Int?      @default(0) @map("coupon_price")
+  cppId             BigInt?   @map("cpp_id")
+  cppNo             String?   @map("cpp_no") @db.VarChar(40)
+  ctpType           String    @map("ctp_type") @db.VarChar(5)
+  cdcId             String    @map("cdc_id") @db.VarChar(5)
+  ctpPayDesc        String    @map("ctp_payDesc") @db.VarChar(40)
+  ctpPayYN          String    @default("N") @map("ctp_payYN") @db.Char(1)
+  ctpAfterType      String    @default("Y") @map("ctp_afterType") @db.Char(1)
+  ctpCardAuthMethod String    @map("ctp_cardAuthMethod") @db.Char(1)
+  ctpCashbagYN      String?   @map("ctp_cashbagYN") @db.Char(1)
+  ctpCashbagPrice   Int?      @map("ctp_cashbagPrice")
+  ctpDesc           String?   @map("ctp_desc") @db.VarChar(2000)
+  stfId             String    @map("stf_id") @db.VarChar(20)
+  ctpSubStfId       String?   @map("ctp_sub_stf_id") @db.VarChar(20)
+  ctpIdRef          Int?      @map("ctp_id_ref")
+  ctpCheckYN        String    @default("N") @map("ctp_checkYN") @db.VarChar(1)
+  ctpCheckDate      DateTime? @map("ctp_checkDate")
+  ctpStfId          String?   @map("ctp_stf_id") @db.VarChar(20)
+  cdrId             Int?      @map("cdr_id")
+  ctpCheckMemo      String?   @map("ctp_checkMemo") @db.VarChar(100)
+  ctpRegDate        DateTime  @map("ctp_regDate")
+  ctpUdtDate        DateTime? @map("ctp_udtDate")
+  ctpDepositYN      String    @default("N") @map("ctp_depositYN") @db.VarChar(1)
+  ctpWritePosition  String?   @default("CWP01") @map("ctp_write_position") @db.VarChar(32)
+  contract J2tContract @relation(fields: [ctrId], references: [ctrId])
+  @@index([ctrId])
+  @@index([brcId])
+  @@index([memId])
+  @@index([ctpPayDate])
+  @@index([ctpPayYN])
+  @@index([ctpCheckYN])
+  @@index([ctpType])
+  @@index([ctpRegDate])
+  @@map("j2t_contract_payment")
+}
+
+model J2tFormCostSheet {
+  cstId     Int    @id @default(autoincrement()) @map("cst_id")
+  cstYymm   String @map("cst_yymm") @db.VarChar(7)
+  brcId     String @map("brc_id") @db.VarChar(10)
+  cstType   String @map("cst_type") @db.VarChar(4)
+  cstAmount Int    @map("cst_amount")
+  branch J2tBranch @relation(fields: [brcId], references: [brcId])
+  @@index([cstYymm])
+  @@index([brcId])
+  @@index([cstType])
+  @@map("j2t_form_cost_sheet")
+}
+
+model J3tShutdownExcept {
+  secId        Int      @id @default(autoincrement()) @map("sec_id")
+  secSiteGubun String   @map("sec_site_gubun") @db.VarChar(5)
+  secGubun     String   @map("sec_gubun") @db.VarChar(20)
+  secVl        String   @map("sec_vl") @db.VarChar(20)
+  secStartDate DateTime @default(now()) @map("sec_start_date")
+  secEndDate   DateTime @default(now()) @map("sec_end_date")
+  secDescrpt   String?  @map("sec_descrpt") @db.Text
+  delYn        String   @default("N") @map("del_yn") @db.Char(1)
+  secRegDate   DateTime @default(now()) @map("sec_regDate")
+  secRegId     String   @map("sec_regId") @db.VarChar(20)
+  secUdtDate   DateTime @default(now()) @map("sec_udtDate")
+  secUdtId     String   @map("sec_udtId") @db.VarChar(20)
+
+  @@index([secSiteGubun, secGubun, secVl], name: "X01_j3t_shutdown_except")
+  @@map("j3t_shutdown_except")
+}
+
+enum SubjectType {
+  USER
+  ORG
+  GRADE
+  POSITION
+}
+
+enum MenuPosition {
+  SIDEBAR
+  NAVBAR
+}
+
+enum MenuType {
+  FOLDER
+  PAGE
+}
+
+enum MenuStatus {
+  ACTIVE
+  INACTIVE
+  TEST
+}
+
+enum TargetType {
+  GROUP
+  ORG
+  POSITION
+  GRADE
+  USER
+}
+
+enum ActionType {
+  GRANT
+  REVOKE
+  UPDATE
+  ENABLE
+  DISABLE
+  DELETE
+}
+
+enum MenuActionType {
+  CREATE
+  UPDATE
+  DELETE
+}
+
+enum LoginLogType {
+  LOGIN
+  LOGOUT
+}
+
+enum SessionStatus {
+  ACTIVE
+  TERMINATED
+}
+
+model UserClientSession {
+  id              BigInt        @id @default(autoincrement())
+  clientSessionId String        @map("client_session_id") @db.Char(36)
+  userId          String        @map("user_id") @db.VarChar(50)
+  currentSid      String        @map("current_sid") @db.Char(36)
+  service         String        @db.VarChar(5)
+  status          SessionStatus @default(ACTIVE)
+  createdAt       DateTime      @default(now()) @map("created_at") @db.DateTime(6)
+  lastActivityAt  DateTime?     @map("last_activity_at") @db.DateTime(6)
+  terminatedAt    DateTime?     @map("terminated_at") @db.DateTime(6)
+
+  @@map("user_client_sessions")
+  @@unique([userId, clientSessionId, service], name: "uq_user_client_session")
+  @@unique([currentSid], name: "uq_current_sid")
+  @@index([status, userId], name: "idx_status_user")
+  @@index([lastActivityAt], name: "idx_last_activity")
+}
+
+model CrmLoginLog {
+  id               BigInt        @id @default(autoincrement())
+  staffId          String        @map("stf_id") @db.VarChar(50)
+  logType          LoginLogType  @map("log_type")
+  attemptedAt      DateTime      @map("attempted_at") @db.DateTime(3)
+  isSuccess        Boolean       @default(false) @map("is_success")
+  resultMessage    String?       @map("result_message") @db.VarChar(255)
+  ipAddress        String?       @map("ip_address") @db.VarChar(45)
+  userAgent        String?       @map("user_agent") @db.VarChar(255)
+  sessionId        String?       @map("session_id") @db.Char(36)
+  clientSessionId  String?       @map("client_session_id") @db.Char(36)
+  createdAt        DateTime      @default(now()) @map("created_at") @db.DateTime(3)
+
+  @@map("crm_login_logs")
+  @@index([staffId, attemptedAt], name: "idx_crm_login_logs_user_time")
+  @@index([logType, attemptedAt], name: "idx_crm_login_logs_type_time")
+  @@index([sessionId], name: "idx_crm_login_logs_session")
+}
+
+model CrmPermissionTypeMaster {
+  id                    BigInt                   @id @default(autoincrement())
+  permissionCode        String                   @unique @map("permission_code") @db.VarChar(50)
+  permissionName        String                   @map("permission_name") @db.VarChar(100)
+  description           String?                  @db.VarChar(255)
+  bitIndex              Int                      @unique @map("bit_index")
+  isActive              Boolean                  @default(true) @map("is_active")
+  isRequired            Boolean                  @default(false) @map("is_required")
+  createdBy             String                   @map("created_by") @db.VarChar(20)
+  createdAt             DateTime                 @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedBy             String                   @map("updated_by") @db.VarChar(20)
+  updatedAt             DateTime                 @default(now()) @updatedAt @map("updated_at") @db.Timestamp(0)
+  menuPermissionTypes   CrmMenuPermissionType[]
+  menuPermissionDetails CrmMenuPermissionDetail[]
+
+  @@map("crm_permission_type_master")
+}
+
+model CrmPermissionGroupMaster {
+  id                    BigInt                   @id @default(autoincrement())
+  groupName             String                   @map("group_name") @db.VarChar(100)
+  description           String?                  @db.Text
+  isEnabled             Boolean                  @default(true) @map("is_enabled")
+  canViewAllData        Boolean                  @default(false) @map("can_view_all_data")
+  isLoginBlocked        Boolean                      @default(false) @map("is_login_blocked")
+  createdBy             String                       @map("created_by") @db.VarChar(20)
+  createdAt             DateTime                     @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedBy             String                       @map("updated_by") @db.VarChar(20)
+  updatedAt             DateTime                     @default(now()) @updatedAt @map("updated_at") @db.Timestamp(0)
+  members               CrmPermissionGroupMember[]
+
+  @@index([isEnabled], map: "idx_crm_permission_group_master_is_enabled")
+  @@index([groupName], map: "idx_crm_permission_group_master_group_name")
+  @@map("crm_permission_group_master")
+}
+
+model CrmPermissionGroupMember {
+  groupId     BigInt                     @map("group_id")
+  subjectType SubjectType                @map("subject_type")
+  subjectId   String                     @map("subject_id") @db.VarChar(20)
+  createdBy   String                     @map("created_by") @db.VarChar(20)
+  createdAt   DateTime                   @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedBy   String                     @map("updated_by") @db.VarChar(20)
+  updatedAt   DateTime                   @default(now()) @updatedAt @map("updated_at") @db.Timestamp(0)
+  group       CrmPermissionGroupMaster   @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, subjectType, subjectId])
+  @@index([subjectType, subjectId], map: "idx_crm_permission_group_member_subject")
+  @@map("crm_permission_group_member")
+}
+
+model CrmMenu {
+  id                     Int                          @id @default(autoincrement())
+  code                   String                       @unique @db.VarChar(50)
+  constantCode           Int?                         @map("constant_code") @db.Int
+  name                   String                       @db.VarChar(100)
+  url                    String?                      @db.VarChar(255)
+  parentId               Int?                         @map("parent_id")
+  depth                  Int                          @default(1) @db.TinyInt
+  sortOrder              Int                          @default(0) @map("sort_order")
+  position               MenuPosition
+  type                   MenuType                     @default(PAGE)
+  status                 MenuStatus
+  icon                   String?                      @db.VarChar(50)
+  description            String?                      @db.Text
+  isDeleted              Boolean                      @default(false) @map("is_deleted")
+  createdBy              String                       @map("created_by") @db.VarChar(20)
+  createdAt              DateTime                     @default(now()) @map("created_at")
+  updatedBy              String                       @map("updated_by") @db.VarChar(20)
+  updatedAt              DateTime                     @default(now()) @updatedAt @map("updated_at")
+  parent                 CrmMenu?                     @relation("MenuHierarchy", fields: [parentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  children               CrmMenu[]                    @relation("MenuHierarchy")
+  menuPermissionTypes    CrmMenuPermissionType[]
+  menuPermissionMasters  CrmMenuPermissionMaster[]
+  menuPermissionHistories CrmMenuPermissionMasterHistory[]
+  menuUserBlocks         CrmMenuUserBlock[]
+  menuHistories          CrmMenuHistory[]
+
+  @@index([constantCode], map: "idx_crm_menu_constant_code")
+  @@index([parentId], map: "idx_crm_menu_parent_id")
+  @@index([status], map: "idx_crm_menu_status")
+  @@index([isDeleted], map: "idx_crm_menu_is_deleted")
+  @@map("crm_menu")
+}
+
+model CrmMenuPermissionType {
+  menuId           Int                      @map("menu_id")
+  permissionTypeId BigInt                   @map("permission_type_id")
+  isEnabled        Boolean                  @default(true) @map("is_enabled")
+  createdBy        String                   @map("created_by") @db.VarChar(20)
+  createdAt        DateTime                 @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedBy        String                   @map("updated_by") @db.VarChar(20)
+  updatedAt        DateTime                 @default(now()) @updatedAt @map("updated_at") @db.Timestamp(0)
+  menu             CrmMenu                  @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  permissionType   CrmPermissionTypeMaster  @relation(fields: [permissionTypeId], references: [id], onDelete: Cascade)
+
+  @@id([menuId, permissionTypeId])
+  @@index([isEnabled], map: "idx_crm_menu_permission_type_is_enabled")
+  @@map("crm_menu_permission_type")
+}
+
+model CrmMenuPermissionMaster {
+  id               BigInt                       @id @default(autoincrement())
+  menuId           Int                          @map("menu_id")
+  targetType       TargetType                   @map("target_type")
+  targetId         String                       @map("target_id") @db.VarChar(20)
+  validFrom        DateTime                     @map("valid_from") @db.Date
+  validTo          DateTime?                    @map("valid_to") @db.Date
+  reason           String?                      @db.VarChar(50)
+  isDeleted        Boolean                      @default(false) @map("is_deleted")
+  createdBy        String                       @map("created_by") @db.VarChar(20)
+  createdAt        DateTime                     @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedBy        String                       @map("updated_by") @db.VarChar(20)
+  updatedAt        DateTime                     @default(now()) @updatedAt @map("updated_at") @db.Timestamp(0)
+  menu             CrmMenu                      @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  details          CrmMenuPermissionDetail[]
+  histories        CrmMenuPermissionMasterHistory[]
+
+  @@index([menuId, targetType, targetId, isDeleted], map: "idx_crm_menu_permission_master_lookup")
+  @@index([validFrom, validTo], map: "idx_crm_menu_permission_master_valid_range")
+  @@map("crm_menu_permission_master")
+}
+
+model CrmMenuPermissionDetail {
+  id                       BigInt                      @id @default(autoincrement())
+  menuPermissionMasterId   BigInt                      @map("menu_permission_master_id")
+  permissionTypeId         BigInt                      @map("permission_type_id")
+  createdBy                String                      @map("created_by") @db.VarChar(20)
+  createdAt                DateTime                    @default(now()) @map("created_at") @db.Timestamp(0)
+  master                   CrmMenuPermissionMaster     @relation(fields: [menuPermissionMasterId], references: [id], onDelete: Cascade)
+  permissionType           CrmPermissionTypeMaster     @relation(fields: [permissionTypeId], references: [id], onDelete: Cascade)
+
+  @@unique([menuPermissionMasterId, permissionTypeId], map: "uk_crm_menu_permission_detail_master_permission")
+  @@index([permissionTypeId], map: "idx_crm_menu_permission_detail_permission_type")
+  @@map("crm_menu_permission_detail")
+}
+
+model CrmMenuPermissionMasterHistory {
+  id                       BigInt                  @id @default(autoincrement())
+  menuPermissionMasterId   BigInt                  @map("menu_permission_master_id")
+  menuId                   Int                     @map("menu_id")
+  actionType               ActionType              @map("action_type")
+  reason                   String?                 @db.VarChar(50)
+  validFrom                DateTime?               @map("valid_from") @db.Date
+  validTo                  DateTime?               @map("valid_to") @db.Date
+  permissions              String?                 @db.Text
+  actionBy                 String                  @map("action_by") @db.VarChar(20)
+  createdAt                DateTime                @default(now()) @map("created_at") @db.Timestamp(0)
+  master                   CrmMenuPermissionMaster @relation(fields: [menuPermissionMasterId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  menu                     CrmMenu                 @relation(fields: [menuId], references: [id], onDelete: Cascade)
+
+  @@index([menuId, createdAt], map: "idx_crm_menu_permission_master_history_menu")
+  @@index([menuPermissionMasterId], map: "idx_crm_menu_permission_master_history_master")
+  @@map("crm_menu_permission_master_history")
+}
+
+model CrmMenuUserBlock {
+  id        BigInt   @id @default(autoincrement())
+  staffId   String   @map("staff_id") @db.VarChar(20)
+  menuId    Int      @map("menu_id")
+  isActive  Boolean  @default(true) @map("is_active")
+  createdBy String   @map("created_by") @db.VarChar(20)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedBy String   @map("updated_by") @db.VarChar(20)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(0)
+  menu      CrmMenu  @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  staff     J2tStaff @relation("BlockedStaff", fields: [staffId], references: [stfId], onDelete: Cascade)
+  creator   J2tStaff @relation("BlockCreator", fields: [createdBy], references: [stfId], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([staffId, menuId], map: "uk_crm_menu_user_block_staff_menu")
+  @@index([menuId, isActive], map: "idx_crm_menu_user_block_menu_active")
+  @@map("crm_menu_user_block")
+}
+
+model CrmMenuUserBlockHistory {
+  id              BigInt   @id @default(autoincrement())
+  menuUserBlockId BigInt   @map("menu_user_block_id")
+  staffId         String   @map("staff_id") @db.VarChar(20)
+  menuId          Int      @map("menu_id")
+  isActive        Boolean  @map("is_active") // true: 차단, false: 해제
+  actionBy        String   @map("action_by") @db.VarChar(20)
+  actionAt        DateTime @default(now()) @map("action_at") @db.Timestamp(0)
+
+  @@index([menuUserBlockId], map: "idx_crm_menu_user_block_history_block")
+  @@index([menuId, actionAt], map: "idx_crm_menu_user_block_history_menu")
+  @@index([staffId], map: "idx_crm_menu_user_block_history_staff")
+  @@map("crm_menu_user_block_history")
+}
+
+model CrmMenuHistory {
+  id          BigInt         @id @default(autoincrement())
+  menuId      Int            @map("menu_id")
+  actionType  MenuActionType @map("action_type")
+  code        String?        @db.VarChar(50)
+  name        String?        @db.VarChar(100)
+  url         String?        @db.VarChar(255)
+  parentId    Int?           @map("parent_id")
+  depth       Int?           @db.TinyInt
+  sortOrder   Int?           @map("sort_order")
+  position    MenuPosition?
+  type        MenuType?
+  status      MenuStatus?
+  icon        String?        @db.VarChar(50)
+  description String?        @db.Text
+  actionBy    String         @map("action_by") @db.VarChar(20)
+  createdAt   DateTime       @default(now()) @map("created_at") @db.Timestamp(0)
+  menu        CrmMenu        @relation(fields: [menuId], references: [id], onDelete: NoAction)
+
+  @@map("crm_menu_history")
+}
+
+// ============================================
+// Naver Works 동기화 관련 테이블
+// ============================================
+
+enum NaverworksSyncType {
+  ORG
+  POSITION
+  GRADE
+  STAFF
+}
+
+/// 조직 정보
+model ExampleNaverworksOrganization {
+  id               BigInt                        @id @default(autoincrement())
+  externalId       String                        @unique(map: "uk_external_id") @map("external_id") @db.VarChar(100) /// 웍스 원본 ID (orgUnitId)
+  externalKey      String?                       @map("external_key") @db.VarChar(100) /// 웍스 외부키 (orgUnitExternalKey)
+  name             String                        @db.VarChar(200) /// 조직명
+  parentId         BigInt?                       @map("parent_id") /// 상위 조직 ID (self FK)
+  parentExternalId String?                       @map("parent_external_id") @db.VarChar(100) /// 상위 조직 외부 ID
+  displayLevel     Int                           @default(1) @map("display_level") /// 조직 계층 레벨
+  displayOrder     Int                           @default(0) @map("display_order") /// 정렬 순서
+  isActive         Boolean                       @default(true) @map("is_active") /// 활성 여부
+  createdAt        DateTime                      @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt        DateTime                      @default(now()) @updatedAt @map("updated_at") @db.Timestamp(0)
+  parent           ExampleNaverworksOrganization?  @relation("OrgHierarchy", fields: [parentId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  children         ExampleNaverworksOrganization[] @relation("OrgHierarchy")
+  staffs           J2tStaff[]
+
+  @@index([parentId], map: "idx_parent_id")
+  @@index([isActive], map: "idx_is_active")
+  @@map("example_naverworks_organizations")
+}
+
+/// 직급 정보
+model ExampleNaverworksGrade {
+  id           BigInt    @id @default(autoincrement())
+  externalId   String    @unique(map: "uk_external_id") @map("external_id") @db.VarChar(100) /// 웍스 원본 ID (levelId)
+  externalKey  String?   @map("external_key") @db.VarChar(100) /// 웍스 외부키 (levelExternalKey)
+  name         String    @db.VarChar(100) /// 직급명
+  displayOrder Int       @default(0) @map("display_order") /// 정렬 순서 (작을수록 높은 직급)
+  isExecutive  Boolean   @default(false) @map("is_executive") /// 임원 여부
+  isActive     Boolean  @default(true) @map("is_active") /// 활성 여부
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(0)
+  staffs       J2tStaff[]
+
+  @@index([isActive], map: "idx_is_active")
+  @@index([name], map: "idx_name")
+  @@map("example_naverworks_grades")
+}
+
+/// 직책 정보
+model ExampleNaverworksPosition {
+  id           BigInt    @id @default(autoincrement())
+  externalId   String    @unique(map: "uk_external_id") @map("external_id") @db.VarChar(100) /// 웍스 원본 ID (positionId)
+  externalKey  String?   @map("external_key") @db.VarChar(100) /// 웍스 외부키 (positionExternalKey)
+  name         String    @db.VarChar(100) /// 직책명
+  displayOrder Int       @default(0) @map("display_order") /// 정렬 순서 (작을수록 높은 직책)
+  isActive     Boolean  @default(true) @map("is_active") /// 활성 여부
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(0)
+  staffs       J2tStaff[]
+
+  @@index([isActive], map: "idx_is_active")
+  @@index([name], map: "idx_name")
+  @@map("example_naverworks_positions")
+}
+
+/// 네이버웍스 발송 이력
+model NaverworksSendHistory {
+  id             BigInt   @id @default(autoincrement())
+  type           String   @map("type") @db.VarChar(30)           /// 발송 유형 (voc-immediate, voc-daily-digest)
+  targetType     String   @map("target_type") @db.VarChar(30)    /// 대상 유형 (branch, organization)
+  targetValue    String   @map("target_value") @db.VarChar(100)  /// 대상 값 (brcId 또는 organizationExternalId)
+  recipientEmail String   @map("recipient_email") @db.VarChar(255) /// 수신자 이메일
+  content        String?  @map("content") @db.Text               /// 메시지 내용
+  status         String   @map("status") @db.VarChar(20)         /// 발송 결과 (success, failed)
+  errorMessage   String?  @map("error_message") @db.Text         /// 실패 사유
+  sentAt         DateTime @default(now()) @map("sent_at") @db.Timestamp(0) /// 발송 시각
+
+  @@index([type, sentAt], map: "idx_nwsh_type_sent_at")
+  @@index([targetValue, sentAt], map: "idx_nwsh_target_value_sent_at")
+  @@index([status, sentAt], map: "idx_nwsh_status_sent_at")
+  @@map("naverworks_send_history")
+}
+
+/// 조직 동기화 이력
+model NaverworksSyncLog {
+  id           BigInt              @id @default(autoincrement())
+  type         NaverworksSyncType?
+  totalCount   Int                 @default(0) @map("total_count")
+  successCount Int                 @default(0) @map("success_count")
+  failCount    Int                 @default(0) @map("fail_count")
+  result       String?             @db.Text
+  errorMessage String?             @map("error_message") @db.Text
+  syncedAt     DateTime            @default(dbgenerated("NOW()")) @map("synced_at") @db.Timestamp(0)
+
+  @@index([syncedAt], map: "idx_synced_at")
+  @@map("naverworks_sync_logs")
+}

@@ -1,0 +1,59 @@
+# CI - develop push 시 빌드만 확인
+name: CI Build Check
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  build:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2  # 이전 커밋과 비교하기 위해 최소 2개의 커밋 히스토리 필요
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.20.0
+          cache: "pnpm"
+
+      - run: pnpm install --frozen-lockfile
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # 변경된 패키지 확인
+      - name: Check for package changes
+        id: changes
+        run: |
+          echo "Checking for changes in packages..."
+          if git diff HEAD^ HEAD --name-only | grep -q "^packages/"; then
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+            echo "Package changes detected"
+          else
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+            echo "No package changes detected"
+          fi
+
+      # logger 먼저 빌드 (다른 패키지가 의존함) - 패키지 변경이 있을 때만
+      - name: Build logger package
+        if: steps.changes.outputs.has_changes == 'true'
+        run: cd packages/logger && pnpm run build
+
+      # 모든 패키지 빌드 (테스트 실행 전 필수)
+      - name: Build all packages
+        run: pnpm --filter='!@example/api' -r build
+
+      # TypeScript 타입 체크 (example 제외) - 패키지 변경이 있을 때만
+      - name: Type check
+        if: steps.changes.outputs.has_changes == 'true'
+        run: pnpm --filter='!@example/api' -r exec tsc --noEmit
+
+      # 테스트 실행
+      - name: Run tests
+        run: pnpm test
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

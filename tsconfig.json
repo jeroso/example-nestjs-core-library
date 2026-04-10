@@ -1,0 +1,14 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/cache" },
+    { "path": "./packages/database" },
+    { "path": "./packages/logger" },
+    { "path": "./packages/naver-works" },
+    { "path": "./packages/server" },
+    { "path": "./packages/storage" },
+    { "path": "./packages/utils" },
+    { "path": "./packages/validation" },
+    { "path": "./example" }
+  ]
+}
